@@ -50,28 +50,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/quiz', quizRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 
-// ==========================================
-// TEMPORARY HACKATHON TEST ROUTE (Step 1.1)
-// ==========================================
-app.get('/api/test-db', async (req, res, next) => {
-  try {
-    const db = mongoose.connection.db;
-    const collection = db.collection('test_connections');
-    const result = await collection.insertOne({ 
-      message: "SkillMatch backend successfully wrote to Atlas!", 
-      timestamp: new Date(),
-      status: "Verified End-to-End"
-    });
-    res.json({ 
-      success: true, 
-      message: "Database write successful!", 
-      insertedId: result.insertedId 
-    });
-  } catch (error) {
-    next(error);
-  }
-});
-
 // 5. Global Error Handler Middleware (Must be below routes)
 app.use((err, req, res, next) => {
   console.error("🚨 CRITICAL BACKEND ERROR:", err);
