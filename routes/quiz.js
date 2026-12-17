@@ -3,6 +3,9 @@ import User from '../models/User.js';
 
 const router = express.Router();
 
+// Groq retires models from time to time. Override with GROQ_MODEL in .env without touching code.
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+
 // Turns raw form values like "backend" or "ui design" into "Backend" / "Ui Design"
 // so the topic reads correctly wherever it's displayed across the app.
 function capitalizeWords(str) {
@@ -69,7 +72,7 @@ Additional quiz context: ${JSON.stringify(answers || {})}`;
         Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: GROQ_MODEL,
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
@@ -265,7 +268,7 @@ Overall course topic: ${topic || 'General skill development'}.`;
         Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: GROQ_MODEL,
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },

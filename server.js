@@ -13,14 +13,17 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // 1. CORS Configuration
+const allowedOrigins = [
+  'https://skillmatch-frontend-two.vercel.app',
+];
+
 const corsOptions = {
-  origin: [
-    'http://localhost:3003',
-    'http://192.168.29.142:3003',
-    'http://localhost:3000',
-    'http://192.168.29.142:3000',
-    'https://skillmatch-frontend-two.vercel.app',
-  ],
+  origin: (origin, callback) => {
+    // no origin = curl/Postman; local dev = localhost, 127.0.0.1 or a LAN IP (192.168.x.x / 10.x.x.x) on any port
+    const isLocal = origin && /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+):\d+$/.test(origin);
+    if (!origin || isLocal || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Not allowed by CORS'));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
