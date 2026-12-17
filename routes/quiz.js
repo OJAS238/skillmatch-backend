@@ -1,5 +1,7 @@
 import express from 'express';
+import mongoose from 'mongoose';
 import User from '../models/User.js';
+import { validateAssessment } from '../utils/assessment.js';
 
 const router = express.Router();
 
@@ -22,10 +24,26 @@ function capitalizeWords(str) {
 // POST /api/quiz/generate
 router.post('/generate', async (req, res, next) => {
   try {
-    const { userId, topic, answers, learningStyle, pacingPreference } = req.body;
+    const { userId, answers } = req.body;
 
-    if (!userId || !topic || !learningStyle) {
-      return res.status(400).json({ success: false, message: 'Missing required payload data.' });
+    if (typeof userId !== 'string' || !mongoose.isValidObjectId(userId)) {
+      return res.status(400).json({ success: false, message: 'A valid userId is required.' });
+    }
+
+    // Validate before spending any AI quota. Only known option ids are accepted.
+    const check = validateAssessment(answers);
+    if (!check.ok) {
+      return res.status(400).json({ success: false, message: check.message });
+    }
+    const assessment = check.value;
+    const topic = assessment.course_track;
+    const learningStyle = assessment.learning_style;
+    const pacingPreference = assessment.commitment;
+    const level = assessment.level;
+
+    const userExists = await User.exists({ _id: userId });
+    if (!userExists) {
+      return res.status(404).json({ success: false, message: 'User not found in database.' });
     }
 
     const systemPrompt = `You are an expert educational designer building a gamified learning path.
@@ -62,8 +80,9 @@ Rules:
 
     const userPrompt = `Generate a personalized learning path for a student who wants to learn "${topic}".
 Their learning style is "${learningStyle}".
-Their time commitment preference is "${pacingPreference || 'not specified'}".
-Additional quiz context: ${JSON.stringify(answers || {})}`;
+Their starting level is "${level}".
+Their time commitment preference is "${pacingPreference}".
+Their main goal is "${assessment.primary_goal}".`;
 
     const aiResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
@@ -125,9 +144,10 @@ Additional quiz context: ${JSON.stringify(answers || {})}`;
       userId,
       {
         learningStyle,
+        assessment: { ...assessment, completedAt: new Date() },
         learningPath: curriculumData,
       },
-      { new: true }
+      { new: true, runValidators: true }
     );
 
     if (!updatedUser) {

@@ -1,4 +1,18 @@
 import mongoose from 'mongoose';
+import { ASSESSMENT_OPTIONS } from '../utils/assessment.js';
+
+// The learner's validated onboarding answers (option ids only, never free text)
+const assessmentSchema = new mongoose.Schema(
+  {
+    course_track: { type: String, enum: ASSESSMENT_OPTIONS.course_track, required: true },
+    level: { type: String, enum: ASSESSMENT_OPTIONS.level, required: true },
+    primary_goal: { type: String, enum: ASSESSMENT_OPTIONS.primary_goal, required: true },
+    commitment: { type: String, enum: ASSESSMENT_OPTIONS.commitment, required: true },
+    learning_style: { type: String, enum: ASSESSMENT_OPTIONS.learning_style, required: true },
+    completedAt: { type: Date, default: Date.now },
+  },
+  { _id: false }
+);
 
 const userSchema = new mongoose.Schema(
   {
@@ -51,6 +65,10 @@ const userSchema = new mongoose.Schema(
       type: Number,
       default: 0,
       min: 0,
+    },
+    assessment: {
+      type: assessmentSchema,
+      default: null,
     },
     learningPath: {
       type: mongoose.Schema.Types.Mixed,
