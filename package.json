@@ -5,7 +5,9 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test",
+    "validate:catalog": "node scripts/validateCatalog.js"
   },
   "keywords": [],
   "author": "",

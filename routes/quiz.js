@@ -2,11 +2,12 @@ import express from 'express';
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 import { validateAssessment } from '../utils/assessment.js';
+import { getCatalog } from '../catalog/index.js';
+import { generatePath } from '../utils/pathGenerator.js';
+import { TrackUnavailableError } from '../utils/planner.js';
+import { askGroq, GROQ_MODEL } from '../utils/groq.js';
 
 const router = express.Router();
-
-// Groq retires models from time to time. Override with GROQ_MODEL in .env without touching code.
-const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 
 // Turns raw form values like "backend" or "ui design" into "Backend" / "Ui Design"
 // so the topic reads correctly wherever it's displayed across the app.
@@ -19,10 +20,10 @@ function capitalizeWords(str) {
     .join(' ');
 }
 
-// Using Groq's free API (Llama 3.3 70B) - no card required, and avoids Gemini's current project-access issue
-
 // POST /api/quiz/generate
-router.post('/generate', async (req, res, next) => {
+// Builds the learner's path from the reviewed catalog. The AI only orders lessons and writes
+// reasons; the server decides which lessons are allowed and checks everything the AI returns.
+router.post('/generate', async (req, res) => {
   try {
     const { userId, answers } = req.body;
 
@@ -36,116 +37,41 @@ router.post('/generate', async (req, res, next) => {
       return res.status(400).json({ success: false, message: check.message });
     }
     const assessment = check.value;
-    const topic = assessment.course_track;
-    const learningStyle = assessment.learning_style;
-    const pacingPreference = assessment.commitment;
-    const level = assessment.level;
 
     const userExists = await User.exists({ _id: userId });
     if (!userExists) {
       return res.status(404).json({ success: false, message: 'User not found in database.' });
     }
 
-    const systemPrompt = `You are an expert educational designer building a gamified learning path.
-You must return ONLY a valid JSON object -- no markdown fences, no commentary, no extra text.
-The JSON must match this exact shape:
-
-{
-  "learningArchetype": "A short, stylized label for this learner (e.g. 'Aural Listener', 'Visual Architect')",
-  "targetTrajectory": "A short aspirational goal label (e.g. 'Engineering Craft Mastery')",
-  "pacingLabel": "A short label combining their time commitment and a verdict (e.g. '45 Mins / Day (Optimal)')",
-  "milestones": [
-    { "title": "Milestone 1: ...", "description": "One sentence, tailored to their learning style." },
-    { "title": "Milestone 2: ...", "description": "One sentence." },
-    { "title": "Milestone 3: ...", "description": "One sentence." }
-  ],
-  "modules": [
-    {
-      "id": "m1",
-      "title": "Module title",
-      "description": "1-2 sentences tailored to a ${learningStyle} learner",
-      "estimatedTime": "e.g. 45 mins",
-      "xp": 50,
-      "status": "unlocked"
-    }
-  ]
-}
-
-Rules:
-- Provide exactly 3 milestones.
-- Provide 5-6 modules, ordered by difficulty.
-- The first module's status must be "unlocked", all others must be "locked".
-- xp should increase gradually across modules (e.g. 50, 75, 100, 125, 150).
-- Keep every string concise -- this renders in a compact UI card, not a document.`;
-
-    const userPrompt = `Generate a personalized learning path for a student who wants to learn "${topic}".
-Their learning style is "${learningStyle}".
-Their starting level is "${level}".
-Their time commitment preference is "${pacingPreference}".
-Their main goal is "${assessment.primary_goal}".`;
-
-    const aiResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: GROQ_MODEL,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-      }),
-    });
-
-    if (!aiResponse.ok) {
-      const errText = await aiResponse.text();
-      console.error('🚨 Groq API error:', aiResponse.status, errText);
-      return res.status(502).json({
-        success: false,
-        message: 'The AI generation service returned an error.',
-      });
-    }
-
-    const data = await aiResponse.json();
-    let rawContent = data.choices?.[0]?.message?.content?.trim();
-
-    if (!rawContent) {
-      return res.status(502).json({
-        success: false,
-        message: 'The AI service returned an empty response.',
-      });
-    }
-
-    // Defensive cleanup in case the model wraps output in markdown fences anyway
-    if (rawContent.startsWith('```json')) {
-      rawContent = rawContent.replace(/^```json\s*/i, '').replace(/\s*```$/, '');
-    } else if (rawContent.startsWith('```')) {
-      rawContent = rawContent.replace(/^```\s*/, '').replace(/\s*```$/, '');
-    }
-
-    let curriculumData;
+    let learningPath;
     try {
-      curriculumData = JSON.parse(rawContent);
-    } catch (parseErr) {
-      console.error('🚨 Failed to parse AI JSON:', rawContent);
-      return res.status(502).json({
-        success: false,
-        message: 'The AI response could not be parsed. Please try again.',
+      learningPath = await generatePath({
+        catalog: getCatalog(),
+        assessment,
+        askAi: process.env.GROQ_API_KEY ? askGroq : null,
       });
+    } catch (e) {
+      if (e instanceof TrackUnavailableError) {
+        const trackTitle = getCatalog().data.tracks.find((t) => t.id === assessment.course_track)?.title;
+        return res.status(422).json({
+          success: false,
+          code: 'TRACK_COMING_SOON',
+          message: `${trackTitle || capitalizeWords(assessment.course_track)} is coming soon. Please choose Frontend Architecture for now.`,
+        });
+      }
+      throw e;
     }
 
-    curriculumData.topic = capitalizeWords(topic);
-    curriculumData.generatedAt = new Date();
+    if (learningPath.plan.notes.length) {
+      console.warn(`[generate] user ${userId} (${learningPath.plan.source}):`, learningPath.plan.notes.join(' | '));
+    }
 
-    // Save to the User document (field now exists in the schema)
     const updatedUser = await User.findByIdAndUpdate(
       userId,
       {
-        learningStyle,
+        learningStyle: assessment.learning_style,
         assessment: { ...assessment, completedAt: new Date() },
-        learningPath: curriculumData,
+        learningPath,
       },
       { new: true, runValidators: true }
     );
@@ -156,11 +82,11 @@ Their main goal is "${assessment.primary_goal}".`;
 
     return res.json({
       success: true,
-      message: 'Curriculum generated and saved successfully!',
+      message: 'Learning path generated and saved successfully!',
       curriculum: updatedUser.learningPath,
     });
   } catch (error) {
-    console.error('🚨 QUIZ ROUTE INTERNAL CRASH:', error.message);
+    console.error('🚨 GENERATE ROUTE INTERNAL CRASH:', error.message);
     return res.status(500).json({
       success: false,
       message: 'Internal server error during generation.',

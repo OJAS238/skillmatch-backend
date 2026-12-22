@@ -5,12 +5,22 @@ import dotenv from 'dotenv';
 import authRoutes from './routes/auth.js';
 import quizRoutes from './routes/quiz.js';
 import leaderboardRoutes from './routes/leaderboard.js';
+import { getCatalog } from './catalog/index.js';
 
 // Load environment variables
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// 0. Load and validate the lesson catalog. An invalid catalog stops the server here, not at request time.
+try {
+  const catalog = getCatalog();
+  console.log(`Catalog v${catalog.data.catalogVersion} loaded: ${catalog.lessonIds().length} reviewed lessons.`);
+} catch (err) {
+  console.error('FATAL ERROR: lesson catalog is invalid.\n' + err.message);
+  process.exit(1);
+}
 
 // 1. CORS Configuration
 const allowedOrigins = [
