@@ -1,0 +1,1449 @@
+{
+  "catalogVersion": 1,
+  "updatedOn": "2026-12-20",
+  "rules": {
+    "onlyReviewedLessonsAreUsed": true,
+    "durationMinIsRoundedUp": true,
+    "videosAreEmbeddedWithTheOfficialYouTubePlayerOnly": true
+  },
+  "tracks": [
+    {
+      "id": "frontend",
+      "title": "Frontend Architecture",
+      "status": "available"
+    },
+    {
+      "id": "backend",
+      "title": "Backend Engineering",
+      "status": "coming-soon"
+    },
+    {
+      "id": "ai",
+      "title": "AI & LLM Systems",
+      "status": "coming-soon"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "frontend-1",
+      "track": "frontend",
+      "title": "Introduction to Frontend",
+      "status": "available",
+      "description": "How the web works, setting up your workspace, and writing your first web page.",
+      "lessons": [
+        {
+          "id": "frontend-1-1",
+          "title": "How the web works",
+          "targetLevel": "beginner",
+          "goals": [
+            "Understand how URLs, HTTP GET/POST requests, and HTML work together to load web pages",
+            "Explain why images add separate HTTP requests and how cookies help sites recognize returning users",
+            "Distinguish plain HTTP from HTTPS with SSL/TLS encryption and digital certificates (extra)",
+            "See a browser's requests for yourself using the Network tab in DevTools"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "A URL (Uniform Resource Locator) is the address a browser uses to ask for a page.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "To load a page, the browser sends the server an HTTP GET request.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "HTML is the language a page's content and structure are written in; the browser reads it to know what to display.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "Each image on a page is a separate file fetched with its own HTTP request, so many images slow loading.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 5,
+              "tier": "core",
+              "text": "According to the video, the browser uses an HTTP POST request to send data such as forms, searches and logins.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 6,
+              "tier": "core",
+              "text": "A cookie ID number saved by the browser is attached to later requests so a site can recognise a returning user.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 7,
+              "tier": "extra",
+              "text": "Plain HTTP data travels in plain text over shared connections, so others can snoop on it.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 8,
+              "tier": "extra",
+              "text": "The lock icon next to HTTPS means SSL and TLS protect the communication.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 9,
+              "tier": "extra",
+              "text": "Digital certificates issued by certificate authorities work like government-issued IDs or passports for websites.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 10,
+              "tier": "extra",
+              "text": "TCP and router networks break web information into small packets of binary data for transmission.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 11,
+              "tier": "core",
+              "text": "A status code of 200 means the request succeeded and the server sent the page back.",
+              "coveredBy": [
+                "task"
+              ]
+            },
+            {
+              "id": 12,
+              "tier": "core",
+              "text": "The Network tab in the browser's DevTools lists the requests the browser makes while loading a page.",
+              "coveredBy": [
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "kBXQZMmiA4s",
+                "title": "The Internet: HTTP & HTML",
+                "channel": "CodeAI",
+                "language": "English",
+                "durationSec": 426,
+                "viewsAtReview": 1000000,
+                "viewsCheckedOn": "2026-12-19",
+                "uploadedYear": 2015
+              },
+              "durationMin": 8,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-1-1-http-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "According to the video, what does the acronym URL stand for?",
+                    "options": [
+                      "Universal Routing Link",
+                      "Uniform Resource Locator",
+                      "Unified Retrieval Language",
+                      "Universal Resource Link"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "URL stands for Uniform Resource Locator.",
+                    "evidence": {
+                      "videoId": "kBXQZMmiA4s",
+                      "startSec": 52,
+                      "label": "0:52"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-http-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "What type of HTTP request does your browser send when you want to load a page like Tumblr's login screen?",
+                    "options": [
+                      "A POST request",
+                      "A LOAD request",
+                      "A GET request",
+                      "A FETCH request"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Loading a page like the login screen is done with a GET request.",
+                    "evidence": {
+                      "videoId": "kBXQZMmiA4s",
+                      "startSec": 124,
+                      "label": "2:04"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-http-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "According to the video, what role does HTML play?",
+                    "options": [
+                      "Encrypts user credentials before sending them to a server",
+                      "Tells the browser what a page contains and how to show it",
+                      "Breaks web data into binary packets for router networks",
+                      "Verifies a website's identity through a trusted authority"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "HTML is what the browser reads to know what a page contains and how to display it.",
+                    "evidence": {
+                      "videoId": "kBXQZMmiA4s",
+                      "startSec": 141,
+                      "label": "2:21"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-http-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "Why does a web page containing many images load more slowly?",
+                    "options": [
+                      "Each image requires its own separate SSL certificate check",
+                      "Each image is a separate file triggering its own HTTP request",
+                      "Each image must be translated into plain-text HTML tags first",
+                      "Each image forces the browser to generate a new session cookie"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Every image is its own file, and each one needs its own HTTP request.",
+                    "evidence": {
+                      "videoId": "kBXQZMmiA4s",
+                      "startSec": 191,
+                      "label": "3:11"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-http-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "According to the video, which method does your browser use to send data when you fill out a form, submit a search query, or enter login credentials?",
+                    "options": [
+                      "An HTTP POST request",
+                      "An HTTP GET request",
+                      "A DNS lookup request",
+                      "A TCP packet request"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The video explains that data from forms, searches and logins is sent with an HTTP POST request.",
+                    "evidence": {
+                      "videoId": "kBXQZMmiA4s",
+                      "startSec": 209,
+                      "label": "3:29"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-http-q6",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "How does a website like Tumblr remember who you are when you refresh or return to the page?",
+                    "options": [
+                      "The browser attaches a saved cookie ID number to each request",
+                      "The server embeds your email address directly inside the HTML",
+                      "The browser re-sends your login password inside every page URL",
+                      "A certificate authority confirms your identity on every refresh"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The browser keeps a cookie ID number and sends it with later requests.",
+                    "evidence": {
+                      "videoId": "kBXQZMmiA4s",
+                      "startSec": 265,
+                      "label": "4:25"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-http-q7",
+                    "keyPoint": 7,
+                    "tier": "extra",
+                    "question": "Why are standard HTTP connections vulnerable to hackers snooping on personal data?",
+                    "options": [
+                      "Browsers delete digital certificates after every single page load",
+                      "Network connections are shared and data travels in plain text",
+                      "Standard GET requests bypass router networks entirely",
+                      "Web servers broadcast incoming passwords to every linked page"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Connections are shared and the data is sent in plain text, so it can be snooped.",
+                    "evidence": {
+                      "videoId": "kBXQZMmiA4s",
+                      "startSec": 280,
+                      "label": "4:40"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-http-q8",
+                    "keyPoint": 8,
+                    "tier": "extra",
+                    "question": "Which two security protocols protect your communications when the lock icon appears next to HTTPS?",
+                    "options": [
+                      "DNS and TCP",
+                      "SSL and TLS",
+                      "HTTP and HTML",
+                      "GET and POST"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The video names SSL and TLS as the protocols behind the HTTPS lock icon.",
+                    "evidence": {
+                      "videoId": "kBXQZMmiA4s",
+                      "startSec": 312,
+                      "label": "5:12"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-http-q9",
+                    "keyPoint": 9,
+                    "tier": "extra",
+                    "question": "In the video's analogy, what is a digital certificate issued by a certificate authority compared to?",
+                    "options": [
+                      "A passport issued by a government",
+                      "A receipt issued by a merchant",
+                      "A membership card issued by a club",
+                      "A shipping label issued by a carrier"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The video compares certificates and certificate authorities to IDs or passports issued by a government.",
+                    "evidence": {
+                      "videoId": "kBXQZMmiA4s",
+                      "startSec": 354,
+                      "label": "5:54"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-http-q10",
+                    "keyPoint": 10,
+                    "tier": "extra",
+                    "question": "Under the hood, what breaks web information down into small packets of binary ones and zeros for physical transmission?",
+                    "options": [
+                      "HTML and browser layouts",
+                      "Cookies and POST requests",
+                      "TCP and router networks",
+                      "SSL and digital certificates"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "TCP and the router networks break information into small packets.",
+                    "evidence": {
+                      "videoId": "kBXQZMmiA4s",
+                      "startSec": 380,
+                      "label": "6:20"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "Full video",
+                  "startSec": 0,
+                  "endSec": 426
+                }
+              ],
+              "whySelected": "Short, high-view explainer from the CodeAI channel that covers the browser-server request and response and the role of HTML, which match the lesson goals. Captions are available.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "About 11 years old; the concepts still hold. Explains HTML's role in simple terms.",
+              "sessionHint": "About 7 minutes; fits any daily time budget.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 10,
+              "title": "Watch a web page being delivered (DevTools Network tab)",
+              "steps": [
+                "Open https://example.com in Chrome or Edge.",
+                "Open DevTools (press F12, or Cmd+Option+I on a Mac) and click the Network tab.",
+                "Reload the page. A list of requests appears; on this page there are very few.",
+                "Click the first item, the HTML document. Find the Request URL (the address your browser asked for), the Request Method (GET) and the Status Code (200).",
+                "Open the Response tab to see the HTML the server sent back.",
+                "Repeat on https://wikipedia.org. Use the filter buttons (Doc, CSS, JS, Img) to compare how many files of each type the page needs."
+              ],
+              "caveats": "Written for Chrome or Edge; menu names differ slightly in Firefox and Safari. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-1-1-task-q1",
+                    "keyPoint": 12,
+                    "tier": "core",
+                    "question": "Which DevTools tab lists the requests your browser makes while loading a page?",
+                    "options": [
+                      "Elements",
+                      "Network",
+                      "Console",
+                      "Sources"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The Network tab shows every request the page makes.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-task-q2",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "In the Network tab, what does a request's Request URL show?",
+                    "options": [
+                      "The address the browser asked for",
+                      "The speed of your internet connection",
+                      "The password stored for the site",
+                      "The size of your screen"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The Request URL is the address the browser asked the server for.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-task-q3",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "In the Network tab, which request method does the browser use to load a normal web page?",
+                    "options": [
+                      "POST",
+                      "DELETE",
+                      "PUT",
+                      "GET"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "Loading a page uses a GET request.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-task-q4",
+                    "keyPoint": 11,
+                    "tier": "core",
+                    "question": "A request in the Network tab shows status code 200. What does that mean?",
+                    "options": [
+                      "The server could not find the page",
+                      "The server asked you to sign in first",
+                      "The request worked and the page was sent",
+                      "The browser blocked the request itself"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Status 200 means the request succeeded and the server sent what was asked for.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-task-q5",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What does the Response tab show for the first request on example.com?",
+                    "options": [
+                      "The HTML the server sent back",
+                      "The images used on the page",
+                      "Your browser's saved cookies",
+                      "The server's IP address"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The first request's response is the HTML document for the page.",
+                    "evidence": {
+                      "taskStep": 5,
+                      "label": "Task step 5"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-1-task-q6",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "Why do you see many more requests on wikipedia.org than on example.com?",
+                    "options": [
+                      "Wikipedia sends every request with a different method",
+                      "Wikipedia's server limits each visitor to one file",
+                      "Wikipedia's page needs more files, each fetched separately",
+                      "Wikipedia hides its requests from the Network tab"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "A richer page uses more files (CSS, JavaScript, images), and each one is its own request.",
+                    "evidence": {
+                      "taskStep": 6,
+                      "label": "Task step 6"
+                    }
+                  }
+                ]
+              },
+              "guideClips": []
+            }
+          ],
+          "furtherWatching": [
+            {
+              "videoId": "7_LPdttKXPc",
+              "title": "How the Internet Works in 5 Minutes",
+              "channel": "Aaron",
+              "language": "English",
+              "durationSec": 288,
+              "viewsAtReview": 4900000,
+              "viewsCheckedOn": "2026-12-19",
+              "uploadedYear": 2009,
+              "why": "Hand-drawn explainer of the physical internet: servers, IP addresses, ISPs, packets and routers. Goes beyond this lesson's goals.",
+              "caveats": "About 17 years old. Simplifies how servers and clients connect. The packet-wrapping analogy near 3:59 is not used.",
+              "quiz": null
+            },
+            {
+              "videoId": "ZhEf7e4kopM",
+              "title": "The Internet: Wires, Cables & Wifi",
+              "channel": "CodeAI",
+              "language": "English",
+              "durationSec": 401,
+              "viewsAtReview": 1300000,
+              "viewsCheckedOn": "2026-12-19",
+              "uploadedYear": 2015,
+              "why": "Explains the physical infrastructure behind the internet. Optional extra.",
+              "caveats": "About 11 years old.",
+              "quiz": null
+            },
+            {
+              "videoId": "AYdF7b3nMto",
+              "title": "The Internet: Packets, Routing & Reliability",
+              "channel": "CodeAI",
+              "language": "English",
+              "durationSec": 385,
+              "viewsAtReview": 1100000,
+              "viewsCheckedOn": "2026-12-19",
+              "uploadedYear": 2015,
+              "why": "Explains how data is split into packets and routed. Optional extra.",
+              "caveats": "About 11 years old.",
+              "quiz": null
+            }
+          ],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording, verified by the reviewer against the videos",
+          "reviewed": true,
+          "reviewedOn": "2026-12-20",
+          "reviewedBy": "Ojas",
+          "openItems": [
+            "Screen-on and screen-off tests for the video are still recorded as 'pending'."
+          ]
+        },
+        {
+          "id": "frontend-1-2",
+          "title": "Set up your workspace",
+          "targetLevel": "beginner",
+          "goals": [
+            "Write and save an HTML file in a code editor",
+            "Open it in the browser and refresh to see changes",
+            "Use DevTools to inspect and change a page"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "text": "A code editor like VS Code (installed from its official site) is where you write, edit, and save your website files.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "text": "You organize your website inside a project folder opened in VS Code, and by convention the main page file is named index.html.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "text": "You can open a saved index.html file directly in your browser by double-clicking it—no extra server extension like Live Server is required.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "text": "After you edit and save index.html in VS Code, you must manually reload the browser page to see your changes.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 5,
+              "text": "Browser DevTools (Inspect) lets you view and temporarily edit a page's HTML structure directly in the browser.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 6,
+              "text": "Removing <style>, <link>, or <script> tags in DevTools shows how a page looks and behaves without CSS styling or JavaScript interactivity.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 7,
+              "text": "Any edits you make inside DevTools disappear when you reload the page because they only change what you see locally, not your saved file.",
+              "coveredBy": [
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual"
+              ],
+              "language": "Hindi",
+              "source": {
+                "videoId": "tVzUXW6siu0",
+                "title": "Installing VS Code & How Websites Work | Sigma Web Development Course - Tutorial #1",
+                "channel": "CodeWithHarry",
+                "language": "Hindi",
+                "durationSec": 1880,
+                "viewsAtReview": 8700000,
+                "viewsCheckedOn": "2026-12-19",
+                "uploadedYear": 2023
+              },
+              "durationMin": 21,
+              "whySelected": "Highest-viewed setup video found; shows installing VS Code, creating index.html, opening it in the browser and refreshing, without needing Live Server. Screencast mode shows keystrokes on screen. The 'how websites work' part is kept on purpose, as a second explanation of the browser, server and request idea from Lesson 1.",
+              "formatTests": {
+                "screenOn": "yes",
+                "screenOff": "partial"
+              },
+              "caveats": "Hindi. Speech alone misses exact menu paths and the code typed. Does not show editing text in the Elements tab and reloading. Unreviewed parts of the video are skipped (see skippedRanges), so the player must play only the segments.",
+              "sessionHint": "About 21 minutes of reviewed video in two parts (2:02-21:28 and 27:02-28:14). For a casual 15 minute learner, split it using the segments and save progress per segment.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-1-2-video-q1",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "According to the video, what is the first web page file called?",
+                    "options": [
+                      "home.html",
+                      "index.html",
+                      "first.web",
+                      "main.txt"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The first page is saved as index.html in the project folder.",
+                    "evidence": {
+                      "videoId": "tVzUXW6siu0",
+                      "startSec": 122,
+                      "endSec": 407,
+                      "label": "2:02-6:47"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-2-video-q2",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What is VS Code used for in the video?",
+                    "options": [
+                      "Writing and saving code files",
+                      "Loading web pages from a server",
+                      "Translating HTML into images",
+                      "Storing a page on a hosting site"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "VS Code is the editor where the code files are written and saved.",
+                    "evidence": {
+                      "videoId": "tVzUXW6siu0",
+                      "startSec": 122,
+                      "endSec": 407,
+                      "label": "2:02-6:47"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-2-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "How does the video open the saved HTML file in the browser?",
+                    "options": [
+                      "By using the Live Server extension",
+                      "By uploading it to a hosting website",
+                      "By double-clicking the file",
+                      "By typing a command in the terminal"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "The file is opened by double-clicking it, and Live Server is not used in this video.",
+                    "evidence": {
+                      "videoId": "tVzUXW6siu0",
+                      "startSec": 1187,
+                      "endSec": 1288,
+                      "label": "19:47-21:28"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-2-video-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "After editing the HTML file, what does the video do to see the change in the browser?",
+                    "options": [
+                      "Restarts VS Code",
+                      "Reloads the browser page manually",
+                      "Deletes and recreates the file",
+                      "Reinstalls the browser"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The page is reloaded manually after each edit.",
+                    "evidence": {
+                      "videoId": "tVzUXW6siu0",
+                      "startSec": 1187,
+                      "endSec": 1288,
+                      "label": "19:47-21:28"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-2-video-q5",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "In the DevTools demo on forbes.com, which tags are deleted to show the page without styling and interactivity?",
+                    "options": [
+                      "head, title and meta tags",
+                      "div, span and p tags",
+                      "style, link and script tags",
+                      "html, body and h1 tags"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Deleting the style, link and script tags shows the page without CSS and JavaScript.",
+                    "evidence": {
+                      "videoId": "tVzUXW6siu0",
+                      "startSec": 1622,
+                      "endSec": 1694,
+                      "label": "27:02-28:14"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-2-video-q6",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "According to the video, how do you open the browser's developer tools to look at a page?",
+                    "options": [
+                      "Right-click the page and choose Inspect",
+                      "Press the Windows key twice",
+                      "Type inspect into the VS Code terminal",
+                      "Install the Live Server extension"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "In the demo he right-clicks the page and chooses Inspect to open DevTools.",
+                    "evidence": {
+                      "videoId": "tVzUXW6siu0",
+                      "startSec": 882,
+                      "label": "14:42"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "Install VS Code and create index.html",
+                  "startSec": 122,
+                  "endSec": 407
+                },
+                {
+                  "label": "How websites work (includes a Network tab demo at 14:42)",
+                  "startSec": 407,
+                  "endSec": 1187
+                },
+                {
+                  "label": "Open the page in the browser and refresh after edits",
+                  "startSec": 1187,
+                  "endSec": 1288
+                },
+                {
+                  "label": "DevTools demo: edit a page's HTML on forbes.com",
+                  "startSec": 1622,
+                  "endSec": 1694
+                }
+              ],
+              "skippedRanges": [
+                {
+                  "label": "Course intro (skipped)",
+                  "startSec": 0,
+                  "endSec": 122
+                },
+                {
+                  "label": "Other material (not reviewed - skipped)",
+                  "startSec": 1288,
+                  "endSec": 1622
+                },
+                {
+                  "label": "Rest of the video (not reviewed - skipped)",
+                  "startSec": 1694,
+                  "endSec": 1880
+                }
+              ]
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 15,
+              "title": "Your first file, in your browser",
+              "steps": [
+                "Install VS Code from the official site, code.visualstudio.com.",
+                "Create a folder called my-first-site. In VS Code, choose File > Open Folder and open it.",
+                "Create a new file named index.html. Type <h1>Hello</h1> and save it.",
+                "Open index.html in your browser by double-clicking it in your file manager.",
+                "Right-click the word Hello on the page and choose Inspect. In the Elements tab, double-click the text and change it to anything you like. Watch the page change.",
+                "Reload the page. What happened to your change?",
+                "Now edit the text in VS Code, save, and refresh the browser."
+              ],
+              "guideClips": [
+                {
+                  "forSteps": "1-3",
+                  "startSec": 122,
+                  "endSec": 407,
+                  "videoId": "tVzUXW6siu0"
+                },
+                {
+                  "forSteps": "4 and 7",
+                  "startSec": 1187,
+                  "endSec": 1288,
+                  "videoId": "tVzUXW6siu0"
+                }
+              ],
+              "caveats": "Steps 5 and 6 (Inspect, edit, reload) are written instructions only; the video does not show them. Check menu names against your VS Code version. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-1-2-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What is VS Code used for in this task?",
+                    "options": [
+                      "Browsing websites",
+                      "Writing and saving code files",
+                      "Hosting your page online",
+                      "Sending requests to a server"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "VS Code is where you write and save the file.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-2-task-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "What is the conventional name of a website's main page file?",
+                    "options": [
+                      "home.txt",
+                      "main.web",
+                      "index.html",
+                      "start.css"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "The main page is conventionally called index.html.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-2-task-q3",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "After saving your file in VS Code, what do you do to see the change in the browser?",
+                    "options": [
+                      "Restart your computer",
+                      "Reinstall VS Code",
+                      "Delete the folder",
+                      "Refresh the browser page"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "Refresh the page after saving to load your latest version.",
+                    "evidence": {
+                      "taskStep": 7,
+                      "label": "Task step 7"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-2-task-q4",
+                    "keyPoint": 7,
+                    "tier": "core",
+                    "question": "You edit text in DevTools, then reload the page. What happens to your change?",
+                    "options": [
+                      "It disappears; the file is unchanged",
+                      "It is saved directly to your file",
+                      "It is uploaded to the web server",
+                      "It is stored in browser history"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "DevTools edits only change the page you see in the browser, not the file.",
+                    "evidence": {
+                      "taskStep": 6,
+                      "label": "Task step 6"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-2-task-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "Which browser tool shows a page's HTML and lets you change it temporarily?",
+                    "options": [
+                      "The address bar",
+                      "DevTools (Inspect)",
+                      "The bookmarks bar",
+                      "The download list"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Inspect opens DevTools, where you can view and edit the page's HTML.",
+                    "evidence": {
+                      "taskStep": 5,
+                      "label": "Task step 5"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-2-task-q6",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "In this task, how do you open index.html in your browser?",
+                    "options": [
+                      "By double-clicking the file",
+                      "By uploading it to a web host",
+                      "By running it from the VS Code terminal",
+                      "By emailing it to yourself"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "You open the saved file directly by double-clicking it.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {
+            "auditory": "video"
+          },
+          "formatComingSoon": [
+            "auditory"
+          ],
+          "keyPointsAuthorship": "AI-drafted wording, verified by the reviewer against the videos",
+          "reviewed": true,
+          "reviewedOn": "2026-12-20",
+          "reviewedBy": "Ojas",
+          "openItems": []
+        },
+        {
+          "id": "frontend-1-3",
+          "title": "Your first web page",
+          "targetLevel": "beginner",
+          "goals": [
+            "Write the basic HTML5 boilerplate (<!DOCTYPE html>, html, head, body)",
+            "Use essential text elements (headings, paragraphs, emphasis, strong)",
+            "Add hyperlinks and images with proper attributes (href, src, alt)"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "text": "Every HTML5 document starts with <!DOCTYPE html>, followed by an <html> root element divided into <head> and <body>.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "text": "In VS Code, typing ! and pressing Tab generates a standard HTML5 boilerplate with charset and viewport meta tags.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "text": "The <head> section holds page metadata—such as <title>, which controls the text shown in the browser tab—while <body> holds all visible page content.",
+              "coveredBy": [
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "text": "Headings (<h1>–<h6>) define document hierarchy for structure and search engines rather than visual font size; according to the video, use one <h1> per page.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 5,
+              "text": "Use <em> and <strong> for semantic meaning (emphasis and importance) instead of purely visual tags like <i> and <b>.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 6,
+              "text": "The <a> (anchor) tag creates hyperlinks using the href attribute, and adding target=\"_blank\" opens an external link in a new browser tab.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 7,
+              "text": "The <img> tag needs no closing tag and should always include an alt attribute to provide fallback text for screen readers, SEO, and failed image loads.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "qz0aGYrrlhU",
+                "title": "HTML Tutorial for Beginners: HTML Crash Course",
+                "channel": "Programming with Mosh",
+                "language": "English",
+                "durationSec": 4174,
+                "viewsAtReview": 11421746,
+                "viewsCheckedOn": null,
+                "uploadedYear": 2021
+              },
+              "durationMin": 33,
+              "whySelected": "Clear English screencast that explains the 'why' behind HTML5 structure, semantic text tags, links, and images. Trimmed via chapters to skip the Lesson 1–2 recap and early CSS/Prettier sections.",
+              "formatTests": {
+                "screenOn": "yes",
+                "screenOff": "pending"
+              },
+              "caveats": "English (Lesson 2 was in Hindi). Mosh uses the Live Server extension to preview changes, whereas Lesson 2 opened index.html by double-clicking—either works. Only the 5 core HTML chapters are included; the full video is 1:09:34.",
+              "sessionHint": "About 33 minutes across 5 selected chapters. Use the chapter buttons to jump straight to each HTML topic.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-1-3-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What does <!DOCTYPE html> tell the browser?",
+                    "options": [
+                      "To load CSS styles automatically",
+                      "That the document uses HTML5",
+                      "To open the page with Live Server",
+                      "That the page is written in English"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The doctype declaration tells the browser that the file is an HTML5 document.",
+                    "evidence": {
+                      "videoId": "qz0aGYrrlhU",
+                      "startSec": 2390,
+                      "endSec": 2613,
+                      "label": "39:50-43:33"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "What VS Code shortcut generates a basic HTML boilerplate?",
+                    "options": [
+                      "Type html and press Ctrl+Enter",
+                      "Type ! and press Tab",
+                      "Type head and press Shift+Tab",
+                      "Type meta and press Enter"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Typing an exclamation mark (!) and pressing Tab generates the full HTML5 boilerplate.",
+                    "evidence": {
+                      "videoId": "qz0aGYrrlhU",
+                      "startSec": 2390,
+                      "endSec": 2613,
+                      "label": "39:50-43:33"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-video-q3",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "Why should you use headings (h1–h6) based on hierarchy rather than size?",
+                    "options": [
+                      "Browsers cannot resize headings with CSS",
+                      "Only h1 and h2 work in modern browsers",
+                      "It helps search engines read structure",
+                      "Smaller headings load faster over HTTP"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Sizes can always be changed with CSS; headings define the document's structure for search engines.",
+                    "evidence": {
+                      "videoId": "qz0aGYrrlhU",
+                      "startSec": 2618,
+                      "endSec": 3013,
+                      "label": "43:38-50:13"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-video-q4",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "Which attribute on an <a> tag makes an external link open in a new browser tab?",
+                    "options": [
+                      "href=\"new\"",
+                      "target=\"_blank\"",
+                      "download",
+                      "rel=\"tab\""
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Setting target=\"_blank\" on an anchor element opens the link in a new tab or window.",
+                    "evidence": {
+                      "videoId": "qz0aGYrrlhU",
+                      "startSec": 3227,
+                      "endSec": 3792,
+                      "label": "53:47-1:03:12"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-video-q5",
+                    "keyPoint": 7,
+                    "tier": "core",
+                    "question": "What is the purpose of the alt attribute on an <img> element?",
+                    "options": [
+                      "It sets the image's width and height",
+                      "It compresses the image file size",
+                      "It provides fallback text for images",
+                      "It turns the image into a link"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "The alt text describes the image for visually impaired users, search engines, and when the image fails to load.",
+                    "evidence": {
+                      "videoId": "qz0aGYrrlhU",
+                      "startSec": 3794,
+                      "endSec": 4124,
+                      "label": "1:03:14-1:08:44"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-video-q6",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "According to the video, which tag should you use to mark important text, instead of the purely visual <b> tag?",
+                    "options": [
+                      "<strong>",
+                      "<bold>",
+                      "<heavy>",
+                      "<important>"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "<strong> marks text as important, while <b> only changes how it looks.",
+                    "evidence": {
+                      "videoId": "qz0aGYrrlhU",
+                      "startSec": 2618,
+                      "label": "43:38-50:13",
+                      "endSec": 3013
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "HTML Basics: building your first page",
+                  "startSec": 1115,
+                  "endSec": 1541
+                },
+                {
+                  "label": "The Head Section: ! boilerplate and meta tags",
+                  "startSec": 2390,
+                  "endSec": 2613
+                },
+                {
+                  "label": "Text: paragraphs, em, strong, and heading hierarchy",
+                  "startSec": 2618,
+                  "endSec": 3013
+                },
+                {
+                  "label": "Hyperlinks: anchor tags, relative vs. absolute URLs",
+                  "startSec": 3227,
+                  "endSec": 3792
+                },
+                {
+                  "label": "Images: src, alt text, and basic sizing",
+                  "startSec": 3794,
+                  "endSec": 4124
+                }
+              ],
+              "skippedRanges": [
+                {
+                  "label": "Earlier part of the video (not used)",
+                  "startSec": 0,
+                  "endSec": 1115
+                },
+                {
+                  "label": "CSS and Prettier sections (skipped)",
+                  "startSec": 1541,
+                  "endSec": 2390
+                },
+                {
+                  "label": "Material between the text and hyperlinks chapters (not reviewed)",
+                  "startSec": 3013,
+                  "endSec": 3227
+                },
+                {
+                  "label": "End of the video (not used)",
+                  "startSec": 4124,
+                  "endSec": 4174
+                }
+              ]
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 15,
+              "title": "Build your first complete HTML page",
+              "steps": [
+                "Open your my-first-site/index.html file in VS Code, select everything (Ctrl+A, or Cmd+A on a Mac) and delete it.",
+                "In the empty file, type ! and press Tab to generate the HTML5 boilerplate.",
+                "Inside <head>, change the <title> text to My First Web Page.",
+                "Inside <body>, add one <h1> heading, a <p> paragraph containing one <strong> or <em> word, and an <a href=\"https://example.com\" target=\"_blank\"> link.",
+                "Add an <img> tag pointing to a local image file (or a broken filename on purpose) with a descriptive alt attribute.",
+                "Save index.html and open/refresh it in your browser. Confirm the title appears in the tab and the link opens in a new tab.",
+                "Temporarily change the image src to a typo, save, and refresh to see your alt text appear—then fix the typo."
+              ],
+              "guideClips": [
+                {
+                  "forSteps": "1-3",
+                  "startSec": 2390,
+                  "endSec": 2613,
+                  "videoId": "qz0aGYrrlhU"
+                },
+                {
+                  "forSteps": "4 (text elements)",
+                  "startSec": 2618,
+                  "endSec": 3013,
+                  "videoId": "qz0aGYrrlhU"
+                },
+                {
+                  "forSteps": "4 (hyperlinks)",
+                  "startSec": 3227,
+                  "endSec": 3792,
+                  "videoId": "qz0aGYrrlhU"
+                },
+                {
+                  "forSteps": "5 and 7",
+                  "startSec": 3794,
+                  "endSec": 4124,
+                  "videoId": "qz0aGYrrlhU"
+                }
+              ],
+              "caveats": "Completion is self-reported. Learners using Live Server will see automatic refreshes; others should refresh manually.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-1-3-task-q1",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Where do you place the <title> tag so it shows in the browser tab?",
+                    "options": [
+                      "Inside <body>",
+                      "Inside <head>",
+                      "Above <!DOCTYPE html>",
+                      "Inside <h1>"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Metadata like <title> belongs inside the <head> section.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-task-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "In this task, which key combination/shortcut generates the boilerplate?",
+                    "options": [
+                      "! followed by Tab",
+                      "html followed by Space",
+                      "/ followed by Enter",
+                      "# followed by Tab"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "VS Code expands ! + Tab into a full HTML5 template.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-task-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Which tag holds the visible heading, paragraph, link, and image?",
+                    "options": [
+                      "<head>",
+                      "<meta>",
+                      "<body>",
+                      "<title>"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Everything visible on the page goes inside <body>.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-task-q4",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "Which attribute made your link open in a new tab?",
+                    "options": [
+                      "href=\"https://example.com\"",
+                      "target=\"_blank\"",
+                      "alt=\"example\"",
+                      "newtab=\"true\""
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "target=\"_blank\" tells the browser to open the link in a new tab.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-task-q5",
+                    "keyPoint": 7,
+                    "tier": "core",
+                    "question": "When you introduced a typo in the image src, what appeared on the page?",
+                    "options": [
+                      "Nothing at all",
+                      "The full file path",
+                      "The alt attribute text",
+                      "A VS Code error message"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Browsers fall back to displaying the alt text whenever an image cannot load.",
+                    "evidence": {
+                      "taskStep": 7,
+                      "label": "Task step 7"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-task-q6",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "Which tag marks text as important, instead of using the purely visual <b> tag?",
+                    "options": [
+                      "<strong>",
+                      "<big>",
+                      "<bold>",
+                      "<heavy>"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "<strong> marks importance; <b> only makes text look bold.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "frontend-1-3-task-q7",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "In the boilerplate that ! plus Tab generated, which first line tells the browser the page is HTML5?",
+                    "options": [
+                      "<!DOCTYPE html>",
+                      "<title>Document</title>",
+                      "<meta charset=\"UTF-8\">",
+                      "<body></body>"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The <!DOCTYPE html> line at the top declares an HTML5 document.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording, verified by the reviewer against the videos",
+          "reviewed": true,
+          "reviewedOn": "2026-12-20",
+          "reviewedBy": "Ojas",
+          "openItems": [
+            "Screen-off test for the video is still recorded as 'pending'.",
+            "Video views, length and chapter times were not independently confirmed; viewsCheckedOn is empty."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frontend-2",
+      "track": "frontend",
+      "title": "HTML/CSS Essentials",
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "frontend-3",
+      "track": "frontend",
+      "title": "JavaScript Basics",
+      "status": "planned",
+      "lessons": []
+    }
+  ]
+}
