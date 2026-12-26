@@ -141,6 +141,11 @@ export async function generatePath({ catalog, assessment, askAi, now = new Date(
     milestones.push({ title: `Milestone ${milestones.length + 1}: ${node.title}`, description: node.description || '' });
   }
 
+  // Nodes of this track that exist in the catalog but have no reviewed lessons yet: shown as "Coming soon"
+  const upcomingNodes = catalog.data.nodes
+    .filter((n) => n.track === assessment.course_track && n.lessons.length === 0)
+    .map((n) => ({ id: n.id, title: n.title, description: n.description || null }));
+
   return {
     schemaVersion: 2,
     catalogVersion: catalog.data.catalogVersion,
@@ -150,6 +155,7 @@ export async function generatePath({ catalog, assessment, askAi, now = new Date(
     levelNote,
     lessons,
     skipped,
+    upcomingNodes,
     pacing,
     sessions,
 

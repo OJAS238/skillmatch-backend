@@ -5,7 +5,10 @@ import { validateAssessment } from '../utils/assessment.js';
 import { getCatalog } from '../catalog/index.js';
 import { generatePath } from '../utils/pathGenerator.js';
 import { TrackUnavailableError } from '../utils/planner.js';
-import { askGroq, GROQ_MODEL } from '../utils/groq.js';
+import { askGroq } from '../utils/groq.js';
+import { QuizError, generateQuiz, toClientQuiz } from '../utils/quizBuilder.js';
+import { checkAgainstQuiz, gradeQuiz, parseAnswers } from '../utils/quizGrader.js';
+import { computeRank, computeStreak, lessonXp } from '../utils/progress.js';
 
 const router = express.Router();
 
@@ -73,7 +76,7 @@ router.post('/generate', async (req, res) => {
         assessment: { ...assessment, completedAt: new Date() },
         learningPath,
       },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
 
     if (!updatedUser) {
@@ -95,179 +98,191 @@ router.post('/generate', async (req, res) => {
   }
 });
 
-// Rank tiers derived from total xp — recalculated every time xp changes
-function computeRank(xp) {
-  if (xp >= 2000) return 'Master Architect';
-  if (xp >= 800) return 'Pro Architect';
-  if (xp >= 300) return 'Adept';
-  return 'Novice';
-}
-
-// Strip the time portion so we're comparing calendar days, not exact timestamps
-function startOfDay(date) {
-  const d = new Date(date);
-  d.setHours(0, 0, 0, 0);
-  return d;
-}
-
-// POST /api/quiz/complete-lesson
-// Called when a learner finishes a lesson's practice exercise. This is the
-// one place in the whole app that actually awards xp / updates the streak /
-// increments nodesVisited — everything else just displays these fields.
-router.post('/complete-lesson', async (req, res) => {
+// POST /api/quiz/lesson/quiz
+// Builds 3 questions from the lesson's reviewed key points and keeps them (with answers) on the user.
+// The browser receives the questions only: grading happens on the server (Day 18).
+router.post('/lesson/quiz', async (req, res) => {
   try {
-    const { userId, xpEarned } = req.body;
+    const { userId, lessonId, variantId } = req.body;
 
-    if (!userId) {
-      return res.status(400).json({ success: false, message: 'userId is required.' });
+    if (typeof userId !== 'string' || !mongoose.isValidObjectId(userId)) {
+      return res.status(400).json({ success: false, message: 'A valid userId is required.' });
+    }
+    if (typeof lessonId !== 'string' || lessonId.length === 0 || lessonId.length > 80) {
+      return res.status(400).json({ success: false, message: 'A valid lessonId is required.' });
+    }
+    if (variantId !== undefined && (typeof variantId !== 'string' || variantId.length === 0 || variantId.length > 40)) {
+      return res.status(400).json({ success: false, message: 'variantId must be text.' });
     }
 
-    const user = await User.findById(userId);
+    const user = await User.findById(userId).select('learningPath').lean();
     if (!user) {
-      return res.status(404).json({ success: false, message: 'User not found.' });
+      return res.status(404).json({ success: false, message: 'User not found in database.' });
     }
 
-    const today = startOfDay(new Date());
-    let newStreak = user.streak;
+    // Only lessons in this learner's own path can be quizzed
+    const inPath = Array.isArray(user.learningPath?.lessons)
+      ? user.learningPath.lessons.find((l) => l && l.lessonId === lessonId)
+      : null;
+    if (!inPath) {
+      return res.status(404).json({ success: false, message: 'That lesson is not in your learning path.' });
+    }
 
-    if (!user.lastActiveDate) {
-      newStreak = 1;
-    } else {
-      const lastActive = startOfDay(user.lastActiveDate);
-      const diffDays = Math.round((today.getTime() - lastActive.getTime()) / (1000 * 60 * 60 * 24));
+    let pending;
+    try {
+      pending = await generateQuiz({
+        catalog: getCatalog(),
+        lessonId,
+        variantId: variantId || inPath.variantId,
+        askAi: process.env.GROQ_API_KEY ? askGroq : null,
+      });
+    } catch (e) {
+      if (e instanceof QuizError) {
+        const status = e.code === 'VARIANT_NOT_FOUND' ? 400 : 404;
+        return res.status(status).json({ success: false, code: e.code, message: e.message });
+      }
+      throw e;
+    }
 
-      if (diffDays === 0) {
-        // Already logged activity today — streak doesn't change
-        newStreak = user.streak;
-      } else if (diffDays === 1) {
-        // Consecutive day — streak continues
-        newStreak = user.streak + 1;
+    if (pending.notes.length) {
+      console.warn(`[quiz] user ${userId} lesson ${lessonId} (${pending.source}):`, pending.notes.join(' | '));
+    }
+
+    await User.findByIdAndUpdate(userId, { pendingQuiz: pending });
+
+    return res.json({ success: true, quiz: toClientQuiz(pending) });
+  } catch (error) {
+    console.error('🚨 QUIZ ROUTE INTERNAL CRASH:', error.message);
+    return res.status(500).json({ success: false, message: 'Could not build the quiz. Please try again.' });
+  }
+});
+
+
+// POST /api/quiz/lesson/submit
+// Grades a quiz on the server. The browser sends only which option it picked for each question.
+//  - pass mark: 2 correct answers
+//  - a quiz can be submitted once (it is used up, pass or fail)
+//  - a lesson's XP is awarded once, the first time it is passed; the amount comes from the saved path
+router.post('/lesson/submit', async (req, res) => {
+  try {
+    const { userId, quizId, answers: rawAnswers } = req.body;
+
+    if (typeof userId !== 'string' || !mongoose.isValidObjectId(userId)) {
+      return res.status(400).json({ success: false, message: 'A valid userId is required.' });
+    }
+    if (typeof quizId !== 'string' || quizId.length === 0 || quizId.length > 64) {
+      return res.status(400).json({ success: false, message: 'A valid quizId is required.' });
+    }
+    const parsed = parseAnswers(rawAnswers);
+    if (!parsed.ok) {
+      return res.status(400).json({ success: false, message: parsed.message });
+    }
+
+    const user = await User.findById(userId)
+      .select('pendingQuiz learningPath completedLessons xp streak lastActiveDate')
+      .lean();
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found in database.' });
+    }
+
+    const pending = user.pendingQuiz;
+    if (!pending || pending.quizId !== quizId) {
+      return res.status(409).json({
+        success: false,
+        code: 'QUIZ_NOT_ACTIVE',
+        message: 'This quiz was already submitted or replaced. Start a new quiz.',
+      });
+    }
+    if (new Date(pending.expiresAt).getTime() < Date.now()) {
+      return res.status(410).json({ success: false, code: 'QUIZ_EXPIRED', message: 'This quiz has expired. Start a new quiz.' });
+    }
+
+    // A badly formed answer sheet must not use up the learner's quiz, so check it before claiming
+    const match = checkAgainstQuiz(pending, parsed.answers);
+    if (!match.ok) {
+      return res.status(400).json({ success: false, message: match.message });
+    }
+    const pathLesson = Array.isArray(user.learningPath?.lessons)
+      ? user.learningPath.lessons.find((l) => l && l.lessonId === pending.lessonId)
+      : null;
+    if (!pathLesson) {
+      return res.status(409).json({ success: false, code: 'LESSON_NOT_IN_PATH', message: 'That lesson is no longer in your learning path.' });
+    }
+
+    // Claim the quiz. If two requests arrive together, only one of them gets past this line.
+    const claim = await User.updateOne({ _id: userId, 'pendingQuiz.quizId': quizId }, { $set: { pendingQuiz: null } });
+    if (claim.modifiedCount !== 1) {
+      return res.status(409).json({
+        success: false,
+        code: 'QUIZ_NOT_ACTIVE',
+        message: 'This quiz was already submitted or replaced. Start a new quiz.',
+      });
+    }
+
+    const graded = gradeQuiz(pending, parsed.answers, getCatalog().getLesson(pending.lessonId));
+
+    let xpAwarded = 0;
+    let alreadyCompleted = Array.isArray(user.completedLessons) && user.completedLessons.some((c) => c.lessonId === pending.lessonId);
+
+    if (graded.passed) {
+      const xp = lessonXp(pathLesson);
+      const now = new Date();
+      // Only succeeds if this lesson is not in completedLessons yet, so XP can never be awarded twice
+      const award = await User.updateOne(
+        { _id: userId, 'completedLessons.lessonId': { $ne: pending.lessonId } },
+        {
+          $push: {
+            completedLessons: {
+              lessonId: pending.lessonId,
+              variantId: pending.variantId,
+              completedAt: now,
+              score: graded.score,
+              total: graded.total,
+              xp,
+              quizSource: pending.source,
+            },
+          },
+          $inc: { xp, nodesVisited: 1 },
+          $set: { streak: computeStreak(user, now), lastActiveDate: now },
+        }
+      );
+      if (award.modifiedCount === 1) {
+        xpAwarded = xp;
+        alreadyCompleted = false;
       } else {
-        // Missed a day (or more) — streak resets
-        newStreak = 1;
+        alreadyCompleted = true;
       }
     }
 
-    const xpToAdd = typeof xpEarned === 'number' && xpEarned > 0 ? xpEarned : 50;
-    const newXp = user.xp + xpToAdd;
-
-    user.xp = newXp;
-    user.rank = computeRank(newXp);
-    user.streak = newStreak;
-    user.nodesVisited = user.nodesVisited + 1;
-    user.lastActiveDate = new Date();
-
-    await user.save();
+    const fresh = await User.findById(userId).select('xp rank streak nodesVisited').lean();
+    let rank = fresh.rank;
+    if (xpAwarded > 0 && computeRank(fresh.xp) !== fresh.rank) {
+      rank = computeRank(fresh.xp);
+      await User.updateOne({ _id: userId }, { $set: { rank } });
+    }
 
     return res.json({
       success: true,
-      message: 'Lesson completion recorded.',
-      user,
-    });
-  } catch (error) {
-    console.error('🚨 Complete-lesson route crash:', error.message);
-    return res.status(500).json({
-      success: false,
-      message: 'Server error while recording lesson completion.',
-      error: error.message,
-    });
-  }
-});
-
-// POST /api/quiz/lesson
-// Generates real, tailored lesson content (headline, explainer, mentor quote,
-// practice-panel copy, and a hint) for a single module — instead of reusing
-// the same static "White Space" lesson for every node in the skill tree.
-router.post('/lesson', async (req, res) => {
-  try {
-    const { moduleTitle, moduleDescription, topic, learningStyle } = req.body;
-
-    if (!moduleTitle) {
-      return res.status(400).json({ success: false, message: 'moduleTitle is required.' });
-    }
-
-    const systemPrompt = `You are an expert educational designer writing the content for ONE lesson screen in a gamified learning app.
-You must return ONLY a valid JSON object -- no markdown fences, no commentary, no extra text.
-The JSON must match this exact shape:
-
-{
-  "breadcrumb": "Short category label, e.g. 'UI Fundamentals'",
-  "headlineLine1": "First half of a punchy 2-line title (e.g. 'The Power of')",
-  "headlineLine2": "Second half of the title, the key concept itself (e.g. 'White Space')",
-  "bodyText": "2-3 sentences teaching the core concept, tailored to a ${learningStyle || 'Visual'} learner",
-  "mentorQuote": "One short, memorable quote-style sentence reinforcing the idea, no attribution needed",
-  "practiceTitle": "Short title for a hands-on practice panel related to this concept (e.g. 'Layout Architect Tree')",
-  "practiceDescription": "One sentence describing what the learner will practice",
-  "hintText": "One short helpful hint for the practice exercise"
-}
-
-Keep every string concise -- this renders in a compact UI, not a document.`;
-
-    const userPrompt = `Write the lesson content for the module titled "${moduleTitle}".
-Module description/context: ${moduleDescription || 'No further context provided.'}
-Overall course topic: ${topic || 'General skill development'}.`;
-
-    const aiResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+      result: {
+        lessonId: pending.lessonId,
+        passed: graded.passed,
+        score: graded.score,
+        total: graded.total,
+        passMark: graded.passMark,
+        xpAwarded,
+        alreadyCompleted,
+        totalXp: fresh.xp,
+        rank,
+        streak: fresh.streak,
+        review: graded.review,
       },
-      body: JSON.stringify({
-        model: GROQ_MODEL,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-      }),
     });
-
-    if (!aiResponse.ok) {
-      const errText = await aiResponse.text();
-      console.error('🚨 Groq API error (lesson):', aiResponse.status, errText);
-      return res.status(502).json({
-        success: false,
-        message: 'The AI generation service returned an error.',
-      });
-    }
-
-    const data = await aiResponse.json();
-    let rawContent = data.choices?.[0]?.message?.content?.trim();
-
-    if (!rawContent) {
-      return res.status(502).json({
-        success: false,
-        message: 'The AI service returned an empty response.',
-      });
-    }
-
-    if (rawContent.startsWith('```json')) {
-      rawContent = rawContent.replace(/^```json\s*/i, '').replace(/\s*```$/, '');
-    } else if (rawContent.startsWith('```')) {
-      rawContent = rawContent.replace(/^```\s*/, '').replace(/\s*```$/, '');
-    }
-
-    let lessonData;
-    try {
-      lessonData = JSON.parse(rawContent);
-    } catch (parseErr) {
-      console.error('🚨 Failed to parse AI lesson JSON:', rawContent);
-      return res.status(502).json({
-        success: false,
-        message: 'The AI response could not be parsed. Please try again.',
-      });
-    }
-
-    return res.json({ success: true, lesson: lessonData });
   } catch (error) {
-    console.error('🚨 LESSON ROUTE INTERNAL CRASH:', error.message);
-    return res.status(500).json({
-      success: false,
-      message: 'Internal server error during lesson generation.',
-      error: error.message,
-    });
+    console.error('🚨 SUBMIT ROUTE INTERNAL CRASH:', error.message);
+    return res.status(500).json({ success: false, message: 'Could not grade the quiz. Please try again.' });
   }
 });
+
 
 // GET /api/quiz/curriculum/:userId
 router.get('/curriculum/:userId', async (req, res) => {

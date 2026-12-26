@@ -14,6 +14,20 @@ const assessmentSchema = new mongoose.Schema(
   { _id: false }
 );
 
+// One entry per lesson the learner passed. Written only by the server, when a quiz is passed.
+const completedLessonSchema = new mongoose.Schema(
+  {
+    lessonId: { type: String, required: true },
+    variantId: { type: String },
+    completedAt: { type: Date, default: Date.now },
+    score: { type: Number },
+    total: { type: Number },
+    xp: { type: Number },
+    quizSource: { type: String },
+  },
+  { _id: false }
+);
+
 const userSchema = new mongoose.Schema(
   {
     name: {
@@ -74,6 +88,15 @@ const userSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.Mixed,
       default: null,
     },
+    completedLessons: {
+      type: [completedLessonSchema],
+      default: [],
+    },
+    // The quiz the learner is answering right now, with its answers. Server-only: never sent to a browser.
+    pendingQuiz: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
     lastActiveDate: {
       type: Date,
       default: null,
@@ -89,6 +112,7 @@ const userSchema = new mongoose.Schema(
 userSchema.methods.toJSON = function () {
   const userObject = this.toObject();
   delete userObject.password;
+  delete userObject.pendingQuiz; // holds quiz answers
   return userObject;
 };
 
