@@ -144,3 +144,11 @@ test('the User model accepts the path and keeps every field', async () => {
   const bytes = Buffer.byteLength(JSON.stringify(p));
   assert.ok(bytes < 100_000, `path is ${bytes} bytes`);
 });
+
+test('planned nodes of the learner\'s track are listed as upcoming, built ones are not', async () => {
+  const p = await generatePath({ catalog, assessment: learner() });
+  assert.deepStrictEqual(p.upcomingNodes.map((n) => n.id), ['frontend-2', 'frontend-3']);
+  assert.deepStrictEqual(p.upcomingNodes.map((n) => n.title), ['HTML/CSS Essentials', 'JavaScript Basics']);
+  const built = new Set(p.lessons.map((l) => l.nodeId));
+  p.upcomingNodes.forEach((n) => assert.ok(!built.has(n.id)));
+});
