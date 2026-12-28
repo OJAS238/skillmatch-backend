@@ -150,8 +150,8 @@ test('the User model accepts the path and keeps every field', async () => {
 
 test('planned nodes of the learner\'s track are listed as upcoming, built ones are not', async () => {
   const p = await generatePath({ catalog, assessment: learner() });
-  assert.deepStrictEqual(p.upcomingNodes.map((n) => n.id), ['frontend-2', 'frontend-3']);
-  assert.deepStrictEqual(p.upcomingNodes.map((n) => n.title), ['HTML/CSS Essentials', 'JavaScript Basics']);
+  assert.deepStrictEqual(p.upcomingNodes.map((n) => n.id), ['frontend-2', 'frontend-3', 'frontend-4']);
+  assert.deepStrictEqual(p.upcomingNodes.map((n) => n.title), ['HTML/CSS Essentials', 'JavaScript Basics', 'DOM Manipulation']);
   const built = new Set(p.lessons.map((l) => l.nodeId));
   p.upcomingNodes.forEach((n) => assert.ok(!built.has(n.id)));
 });

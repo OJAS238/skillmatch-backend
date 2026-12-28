@@ -50,7 +50,7 @@ test('frontend beginner -> 200, path saved with real lesson ids', async () => {
   const body = await r.json();
   assert.strictEqual(r.status, 200);
   assert.strictEqual(body.success, true);
-  assert.deepStrictEqual(body.curriculum.lessons.map((l) => l.lessonId), ['frontend-1-1', 'frontend-1-2', 'frontend-1-3', 'frontend-2-1', 'frontend-2-2', 'frontend-2-3']);
+  assert.deepStrictEqual(body.curriculum.lessons.map((l) => l.lessonId), ['frontend-1-1', 'frontend-1-2', 'frontend-1-3', 'frontend-2-1', 'frontend-2-2', 'frontend-2-3', 'frontend-3-1', 'frontend-3-2', 'frontend-3-3']);
   assert.strictEqual(saved.length, 1);
   assert.strictEqual(saved[0].update.assessment.level, 'beginner');
   assert.strictEqual(saved[0].update.learningStyle, 'visual');

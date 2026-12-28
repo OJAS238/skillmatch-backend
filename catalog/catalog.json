@@ -2582,6 +2582,1202 @@
       "id": "frontend-3",
       "track": "frontend",
       "title": "JavaScript Basics",
+      "status": "available",
+      "lessons": [
+        {
+          "id": "frontend-3-1",
+          "title": "Variables and data types",
+          "reviewed": true,
+          "targetLevel": "beginner",
+          "goals": [
+            "Run a script and read the console",
+            "Store values in let and const",
+            "Tell numbers, strings and booleans apart"
+          ],
+          "openItems": [
+            "Screen-off test pending."
+          ],
+          "formatFallbacks": {
+            "auditory": "video"
+          },
+          "formatComingSoon": [
+            "auditory"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "A JavaScript file is linked with a script element and its src attribute, placed at the bottom of body.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "console.log prints output to the Console in the browser's developer tools.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "A variable is declared with let and a unique name, and can then be assigned a value.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "Numbers, strings and booleans are basic data types; booleans are true or false.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 5,
+              "tier": "core",
+              "text": "A template literal uses backticks and ${ } to put a variable inside text.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 6,
+              "tier": "core",
+              "text": "A const variable cannot be reassigned.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "lfmg-EJ8gm4",
+                "title": "JavaScript Full Course for free 🌐",
+                "channel": "Bro Code",
+                "language": "English",
+                "durationSec": 43200,
+                "viewsAtReview": 6128890,
+                "viewsCheckedOn": "2026-12-28"
+              },
+              "durationMin": 17,
+              "segments": [
+                {
+                  "label": "Link a script and use the console",
+                  "startSec": 259,
+                  "endSec": 474
+                },
+                {
+                  "label": "Variables, numbers, strings and booleans",
+                  "startSec": 752,
+                  "endSec": 1309
+                },
+                {
+                  "label": "Variables recap",
+                  "startSec": 1498,
+                  "endSec": 1516
+                },
+                {
+                  "label": "Constants",
+                  "startSec": 2688,
+                  "endSec": 2899
+                }
+              ],
+              "whySelected": "Writes and runs every example on screen, so a beginner can see the console output of each variable.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "The web-page display part is left for lesson 3-3. At about 47:35 the video calls strings a reference type; in JavaScript strings are primitives. No question uses that line.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-3-1-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Where does the video put the script element?",
+                    "options": [
+                      "At the top of head",
+                      "At the bottom of body",
+                      "Inside the stylesheet",
+                      "Before the HTML tag"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The HTML renders before the script runs.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 399,
+                      "endSec": 416,
+                      "label": "6:39-6:56"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-1-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Where does console.log output appear?",
+                    "options": [
+                      "On the page itself",
+                      "In the developer tools Console",
+                      "In the CSS file",
+                      "In a pop-up window"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Open Inspect, then Console.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 424,
+                      "endSec": 474,
+                      "label": "7:04-7:54"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-1-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What happens if you declare two let variables with the same name?",
+                    "options": [
+                      "The second wins",
+                      "A syntax error",
+                      "They are added together",
+                      "Nothing"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Each name must be unique.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 780,
+                      "endSec": 806,
+                      "label": "13:00-13:26"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-1-video-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "Which of these is a boolean?",
+                    "options": [
+                      "\"25\"",
+                      "10.99",
+                      "true",
+                      "\"pizza\""
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Booleans are true or false.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 1168,
+                      "endSec": 1190,
+                      "label": "19:28-19:50"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-1-video-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "What goes around the text of a template literal?",
+                    "options": [
+                      "Backticks",
+                      "Square brackets",
+                      "Angle brackets",
+                      "Parentheses only"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "Variables go in ${ } inside backticks.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 923,
+                      "endSec": 950,
+                      "label": "15:23-15:50"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-1-video-q6",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "What happens when you reassign a const?",
+                    "options": [
+                      "It changes",
+                      "An error is thrown",
+                      "It becomes a let",
+                      "The page reloads"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Assignment to a constant is a TypeError.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 2871,
+                      "endSec": 2899,
+                      "label": "47:51-48:19"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 15,
+              "title": "Store and print your details",
+              "steps": [
+                "Create script.html with <script src=\"index.js\"></script> at the bottom of <body>, and create index.js next to it.",
+                "In index.js write console.log(`Hello`); then open script.html, right-click, choose Inspect and open Console.",
+                "Add let myName = \"your name\"; let age = 19; let isStudent = true;",
+                "Print a sentence: console.log(`${myName} is ${age} years old`);",
+                "Print typeof myName, typeof age and typeof isStudent.",
+                "Add const PI = 3.14159; then on the next line write PI = 5; and read the error in the Console."
+              ],
+              "guideClips": [
+                {
+                  "forSteps": "1-2",
+                  "videoId": "lfmg-EJ8gm4",
+                  "startSec": 259,
+                  "endSec": 474
+                },
+                {
+                  "forSteps": "3-5",
+                  "videoId": "lfmg-EJ8gm4",
+                  "startSec": 840,
+                  "endSec": 1020
+                },
+                {
+                  "forSteps": "6",
+                  "videoId": "lfmg-EJ8gm4",
+                  "startSec": 2816,
+                  "endSec": 2899
+                }
+              ],
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-3-1-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Which attribute named your JavaScript file?",
+                    "options": [
+                      "href",
+                      "src",
+                      "rel",
+                      "link"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "script uses src.",
+                    "evidence": {
+                      "taskStep": 1,
+                      "label": "Task step 1"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-1-task-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Where did you read the Hello message?",
+                    "options": [
+                      "In the Console",
+                      "On the page",
+                      "In index.js",
+                      "In the address bar"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "console.log prints to the Console.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-1-task-q3",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "Which symbols wrapped your sentence so that ${age} worked?",
+                    "options": [
+                      "Single quotes",
+                      "Backticks",
+                      "Double quotes",
+                      "Brackets"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Only template literals fill placeholders.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-1-task-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "What did typeof isStudent print?",
+                    "options": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "true"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "true is a boolean.",
+                    "evidence": {
+                      "taskStep": 5,
+                      "label": "Task step 5"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-1-task-q5",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "What did PI = 5 do?",
+                    "options": [
+                      "Changed PI",
+                      "Caused an error",
+                      "Created a new PI",
+                      "Printed 5"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "const cannot be reassigned.",
+                    "evidence": {
+                      "taskStep": 6,
+                      "label": "Task step 6"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "reviewedBy": "Ojas Babbar",
+          "reviewedOn": "2026-12-28"
+        },
+        {
+          "id": "frontend-3-2",
+          "title": "Conditions and loops",
+          "reviewed": true,
+          "targetLevel": "beginner",
+          "goals": [
+            "Choose code with if and else",
+            "Compare values with ===",
+            "Repeat code with a for loop"
+          ],
+          "openItems": [
+            "Screen-off test pending."
+          ],
+          "formatFallbacks": {
+            "auditory": "video"
+          },
+          "formatComingSoon": [
+            "auditory"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "An if statement runs its code only when the condition is true; else runs otherwise.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "else if checks further conditions from top to bottom, and only the first true branch runs.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "A single = assigns a value, while == compares two values.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "=== compares both value and data type, and !== is its opposite.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 5,
+              "tier": "core",
+              "text": "A for loop repeats code using a counter, a condition and an update.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 6,
+              "tier": "core",
+              "text": "A for loop can count up or down, by one or by larger steps.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 7,
+              "tier": "core",
+              "text": "continue skips to the next pass of a loop, while break leaves the loop.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "lfmg-EJ8gm4",
+                "title": "JavaScript Full Course for free 🌐",
+                "channel": "Bro Code",
+                "language": "English",
+                "durationSec": 43200,
+                "viewsAtReview": 6128890,
+                "viewsCheckedOn": "2026-12-28"
+              },
+              "durationMin": 21,
+              "segments": [
+                {
+                  "label": "if, else and else if",
+                  "startSec": 4559,
+                  "endSec": 5223
+                },
+                {
+                  "label": "Comparison and strict equality",
+                  "startSec": 8567,
+                  "endSec": 8797
+                },
+                {
+                  "label": "for loops, continue and break",
+                  "startSec": 9292,
+                  "endSec": 9613
+                }
+              ],
+              "whySelected": "Changes the values and re-runs each example, so the learner sees which branch or loop pass runs.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "The text box exercise is left for lesson 3-3.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-3-2-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "When does the else block run?",
+                    "options": [
+                      "Always",
+                      "When the if condition is false",
+                      "When the condition is true",
+                      "Before the if block"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "else is the other path.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 4633,
+                      "endSec": 4670,
+                      "label": "77:13-77:50"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "age is 101. The first check is age >= 18 and the next is age >= 100. Which runs?",
+                    "options": [
+                      "Only the first",
+                      "Only the second",
+                      "Both",
+                      "Neither"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The first true branch wins.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 5094,
+                      "endSec": 5140,
+                      "label": "84:54-85:40"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Which operator assigns a value?",
+                    "options": [
+                      "==",
+                      "===",
+                      "=",
+                      "!="
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "A single equals sign assigns.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 5167,
+                      "endSec": 5200,
+                      "label": "86:07-86:40"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-video-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "What is 3.14 === \"3.14\"?",
+                    "options": [
+                      "true",
+                      "false",
+                      "An error",
+                      "3.14"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The data types differ.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 8650,
+                      "endSec": 8675,
+                      "label": "144:10-144:35"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-video-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "In for (let i = 0; i <= 2; i++), how many times does the body run?",
+                    "options": [
+                      "2",
+                      "3",
+                      "4",
+                      "Forever"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "i takes 0, 1 and 2.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 9316,
+                      "endSec": 9390,
+                      "label": "155:16-156:30"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-video-q6",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "What does i += 2 do on each pass?",
+                    "options": [
+                      "Adds 2 to i",
+                      "Sets i to 2",
+                      "Doubles i",
+                      "Subtracts 2"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The counter goes up in twos.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 9427,
+                      "endSec": 9462,
+                      "label": "157:07-157:42"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-video-q7",
+                    "keyPoint": 7,
+                    "tier": "core",
+                    "question": "In a loop from 1 to 20, what does break do when i is 13?",
+                    "options": [
+                      "Skips only 13",
+                      "Ends the loop, so 12 is the last number printed",
+                      "Restarts the loop",
+                      "Prints 13 twice"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "break leaves the loop; continue would skip only 13.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 9595,
+                      "endSec": 9613,
+                      "label": "2:39:55-2:40:13"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 15,
+              "title": "Build a grade checker",
+              "steps": [
+                "Create loops.html with <script src=\"loops.js\"></script> at the bottom of <body>, and create loops.js. Open the Console.",
+                "Add let marks = 72; then use if, else if and else to print A for marks >= 80, B for marks >= 50, and Fail otherwise.",
+                "Put the marks >= 50 check first, set marks to 90, and see what prints. Then restore the order.",
+                "Print 5 == \"5\" and 5 === \"5\" and compare the results.",
+                "Write a for loop that prints the numbers 1 to 10.",
+                "Write another loop: for (let m = 30; m <= 90; m += 20), and print each m with its grade.",
+                "Write a loop from 1 to 20 that prints i, using if (i === 13) continue; at the top. Then change continue to break and compare the output."
+              ],
+              "guideClips": [
+                {
+                  "forSteps": "2-3",
+                  "videoId": "lfmg-EJ8gm4",
+                  "startSec": 5001,
+                  "endSec": 5160
+                },
+                {
+                  "forSteps": "4",
+                  "videoId": "lfmg-EJ8gm4",
+                  "startSec": 8630,
+                  "endSec": 8675
+                },
+                {
+                  "forSteps": "5-6",
+                  "videoId": "lfmg-EJ8gm4",
+                  "startSec": 9292,
+                  "endSec": 9462
+                },
+                {
+                  "forSteps": "7",
+                  "videoId": "lfmg-EJ8gm4",
+                  "startSec": 9509,
+                  "endSec": 9613
+                }
+              ],
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-3-2-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "With marks = 72, what did your checker print?",
+                    "options": [
+                      "A",
+                      "B",
+                      "Fail",
+                      "Nothing"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "72 is at least 50 but below 80.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-task-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "With the >= 50 check first, what printed for 90?",
+                    "options": [
+                      "A",
+                      "B",
+                      "Both",
+                      "Fail"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The first true branch runs.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-task-q3",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "What did 5 === \"5\" print?",
+                    "options": [
+                      "true",
+                      "false",
+                      "5",
+                      "An error"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "A number is not a string.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-task-q4",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "Which part of your loop stopped it at 10?",
+                    "options": [
+                      "let i = 1",
+                      "The condition",
+                      "i++",
+                      "console.log"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The loop ends when the condition is false.",
+                    "evidence": {
+                      "taskStep": 5,
+                      "label": "Task step 5"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-task-q5",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "Which values did m take?",
+                    "options": [
+                      "30, 50, 70, 90",
+                      "30, 31, 32",
+                      "20, 40, 60",
+                      "30, 60, 90"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "It goes up by 20.",
+                    "evidence": {
+                      "taskStep": 6,
+                      "label": "Task step 6"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-2-task-q6",
+                    "keyPoint": 7,
+                    "tier": "core",
+                    "question": "With continue at i === 13, what was printed?",
+                    "options": [
+                      "1 to 12 only",
+                      "1 to 20 without 13",
+                      "Only 13",
+                      "1 to 20 including 13"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "continue skips just that pass.",
+                    "evidence": {
+                      "taskStep": 7,
+                      "label": "Task step 7"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "reviewedBy": "Ojas Babbar",
+          "reviewedOn": "2026-12-28"
+        },
+        {
+          "id": "frontend-3-3",
+          "title": "Functions and the page",
+          "reviewed": true,
+          "targetLevel": "beginner",
+          "goals": [
+            "Write and call functions",
+            "Change page text with JavaScript",
+            "Respond to a button click"
+          ],
+          "openItems": [
+            "Screen-off test pending."
+          ],
+          "formatFallbacks": {
+            "auditory": "video"
+          },
+          "formatComingSoon": [
+            "auditory"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "A function is declared once and runs each time it is called by name with parentheses.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "Parameters receive the arguments passed in a call, matched by their order.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "return sends a value back to the place where the function was called.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "document.getElementById selects the element with a given id.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 5,
+              "tier": "core",
+              "text": "Setting textContent changes the text shown in an element.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 6,
+              "tier": "core",
+              "text": "A function assigned to a button's onclick runs when the button is clicked.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "lfmg-EJ8gm4",
+                "title": "JavaScript Full Course for free 🌐",
+                "channel": "Bro Code",
+                "language": "English",
+                "durationSec": 43200,
+                "viewsAtReview": 6128890,
+                "viewsCheckedOn": "2026-12-28"
+              },
+              "durationMin": 12,
+              "segments": [
+                {
+                  "label": "Functions, parameters and return",
+                  "startSec": 10167,
+                  "endSec": 10625
+                },
+                {
+                  "label": "Buttons that change the page",
+                  "startSec": 3496,
+                  "endSec": 3704
+                }
+              ],
+              "whySelected": "Teaches functions with small runnable examples, then uses them to build a working counter.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "The counter's HTML and CSS setup, element selectors and mouse events are skipped, so addEventListener is not covered.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-3-3-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "How do you run a function named happyBirthday?",
+                    "options": [
+                      "happyBirthday",
+                      "happyBirthday()",
+                      "function happyBirthday",
+                      "run happyBirthday"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "A call needs parentheses.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 10237,
+                      "endSec": 10262,
+                      "label": "170:37-171:02"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-3-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "What happens if the arguments are passed in the wrong order?",
+                    "options": [
+                      "They are sorted",
+                      "The values land in the wrong parameters",
+                      "The function is skipped",
+                      "Nothing changes"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Parameters are matched by position.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 10429,
+                      "endSec": 10450,
+                      "label": "173:49-174:10"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-3-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What does return do?",
+                    "options": [
+                      "Prints a value",
+                      "Sends a value back to the caller",
+                      "Restarts the function",
+                      "Deletes a variable"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The call becomes the returned value.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 10492,
+                      "endSec": 10530,
+                      "label": "174:52-175:30"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-3-video-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "What does document.getElementById need?",
+                    "options": [
+                      "A class name",
+                      "An id",
+                      "A tag name",
+                      "A file name"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "It selects by id.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 3512,
+                      "endSec": 3565,
+                      "label": "58:32-59:25"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-3-video-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "Which property changes the label's text?",
+                    "options": [
+                      "textContent",
+                      "value",
+                      "style",
+                      "onclick"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "textContent sets the shown text.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 3623,
+                      "endSec": 3640,
+                      "label": "60:23-60:40"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-3-video-q6",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "When does the onclick function run?",
+                    "options": [
+                      "When the page loads",
+                      "When the button is clicked",
+                      "Every second",
+                      "When the file is saved"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "It responds to clicks.",
+                    "evidence": {
+                      "videoId": "lfmg-EJ8gm4",
+                      "startSec": 3601,
+                      "endSec": 3645,
+                      "label": "60:01-60:45"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 15,
+              "title": "Build a click counter",
+              "steps": [
+                "Create counter.html with <p id=\"count\">0</p>, <button id=\"add\">Add</button>, and <script src=\"counter.js\"></script> at the bottom of <body>.",
+                "In counter.js write function add(x, y) { return x + y; } and print add(2, 3).",
+                "Get the paragraph and the button with document.getElementById and store them in const variables.",
+                "Add let count = 0; then set the button's onclick to a function that changes count with count = add(count, 1).",
+                "Inside that function, set the paragraph's textContent to count. Refresh and click the button.",
+                "Add a Reset button that sets count to 0 and updates the paragraph."
+              ],
+              "guideClips": [
+                {
+                  "forSteps": "2",
+                  "videoId": "lfmg-EJ8gm4",
+                  "startSec": 10461,
+                  "endSec": 10565
+                },
+                {
+                  "forSteps": "3",
+                  "videoId": "lfmg-EJ8gm4",
+                  "startSec": 3496,
+                  "endSec": 3574
+                },
+                {
+                  "forSteps": "4-6",
+                  "videoId": "lfmg-EJ8gm4",
+                  "startSec": 3598,
+                  "endSec": 3690
+                }
+              ],
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-3-3-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "How did you run your add function?",
+                    "options": [
+                      "add",
+                      "add(2, 3)",
+                      "function add",
+                      "return add"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "A call uses parentheses.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-3-task-q2",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What did return give you in add(2, 3)?",
+                    "options": [
+                      "5",
+                      "23",
+                      "Nothing",
+                      "x"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The sum is sent back.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-3-task-q3",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "What did you use to select the button?",
+                    "options": [
+                      "textContent",
+                      "getElementById",
+                      "console.log",
+                      "return"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "It selects by id.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-3-task-q4",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "What made the new number appear on the page?",
+                    "options": [
+                      "Setting textContent",
+                      "Using const",
+                      "console.log",
+                      "Saving the file"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "textContent changes the shown text.",
+                    "evidence": {
+                      "taskStep": 5,
+                      "label": "Task step 5"
+                    }
+                  },
+                  {
+                    "id": "frontend-3-3-task-q5",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "What starts your counting function?",
+                    "options": [
+                      "A page refresh",
+                      "A button click",
+                      "A timer",
+                      "The script tag"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "onclick runs on a click.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "reviewedBy": "Ojas Babbar",
+          "reviewedOn": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "frontend-4",
+      "track": "frontend",
+      "title": "DOM Manipulation",
       "status": "planned",
       "lessons": []
     }
