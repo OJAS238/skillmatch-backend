@@ -69,12 +69,21 @@ router.post('/generate', async (req, res) => {
       console.warn(`[generate] user ${userId} (${learningPath.plan.source}):`, learningPath.plan.notes.join(' | '));
     }
 
+    // Lessons this learner already earned XP for (kept forever, so a new path cannot pay them again)
+    const previous = await User.findById(userId).select('completedLessons').lean();
+    const alreadyPaid = (previous?.completedLessons || []).filter((c) => c && c.xp > 0 && typeof c.lessonId === 'string').map((c) => c.lessonId);
+
     const updatedUser = await User.findByIdAndUpdate(
       userId,
       {
+        $addToSet: { xpAwardedFor: { $each: alreadyPaid } },
         learningStyle: assessment.learning_style,
         assessment: { ...assessment, completedAt: new Date() },
         learningPath,
+        // A new path starts with fresh progress. XP is kept, and xpAwardedFor stops it being earned twice.
+        completedLessons: [],
+        nodesVisited: 0,
+        pendingQuiz: null,
       },
       { returnDocument: 'after', runValidators: true }
     );
@@ -225,33 +234,44 @@ router.post('/lesson/submit', async (req, res) => {
     let alreadyCompleted = Array.isArray(user.completedLessons) && user.completedLessons.some((c) => c.lessonId === pending.lessonId);
 
     if (graded.passed) {
+      const lessonId = pending.lessonId;
       const xp = lessonXp(pathLesson);
       const now = new Date();
-      // Only succeeds if this lesson is not in completedLessons yet, so XP can never be awarded twice
-      const award = await User.updateOne(
-        { _id: userId, 'completedLessons.lessonId': { $ne: pending.lessonId } },
+
+      // 1. XP: paid only the first time this lesson is ever passed (it survives a new path).
+      //    Lessons recorded before xpAwardedFor existed count as paid if they earned XP.
+      const pay = await User.updateOne(
+        {
+          _id: userId,
+          xpAwardedFor: { $ne: lessonId },
+          completedLessons: { $not: { $elemMatch: { lessonId, xp: { $gt: 0 } } } },
+        },
+        { $push: { xpAwardedFor: lessonId }, $inc: { xp } }
+      );
+      if (pay.modifiedCount === 1) xpAwarded = xp;
+
+      // 2. Progress on the current path: recorded once per lesson, even if it paid no XP this time
+      const record = await User.updateOne(
+        { _id: userId, 'completedLessons.lessonId': { $ne: lessonId } },
         {
           $push: {
             completedLessons: {
-              lessonId: pending.lessonId,
+              lessonId,
               variantId: pending.variantId,
               completedAt: now,
               score: graded.score,
               total: graded.total,
-              xp,
+              xp: xpAwarded,
               quizSource: pending.source,
             },
           },
-          $inc: { xp, nodesVisited: 1 },
-          $set: { streak: computeStreak(user, now), lastActiveDate: now },
+          $inc: { nodesVisited: 1 },
         }
       );
-      if (award.modifiedCount === 1) {
-        xpAwarded = xp;
-        alreadyCompleted = false;
-      } else {
-        alreadyCompleted = true;
-      }
+      alreadyCompleted = record.modifiedCount !== 1;
+
+      // 3. Passing a quiz counts as being active today
+      await User.updateOne({ _id: userId }, { $set: { streak: computeStreak(user, now), lastActiveDate: now } });
     }
 
     const fresh = await User.findById(userId).select('xp rank streak nodesVisited').lean();

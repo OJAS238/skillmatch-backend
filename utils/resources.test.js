@@ -10,7 +10,10 @@ import User from '../models/User.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rawText = fs.readFileSync(path.join(__dirname, '../catalog/catalog.json'), 'utf8');
-const catalog = loadCatalog({ data: JSON.parse(rawText), quiet: true });
+// These tests are written for node 1 only, so later nodes are reset to empty 'planned' ones.
+const node1Only = JSON.parse(rawText);
+node1Only.nodes = node1Only.nodes.map((n, i) => (i === 0 ? n : { ...n, status: 'planned', lessons: [] }));
+const catalog = loadCatalog({ data: node1Only, quiet: true });
 const learner = (o = {}) => ({
   course_track: 'frontend', level: 'beginner', primary_goal: 'career',
   commitment: 'casual', learning_style: 'visual', ...o,

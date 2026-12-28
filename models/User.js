@@ -92,6 +92,12 @@ const userSchema = new mongoose.Schema(
       type: [completedLessonSchema],
       default: [],
     },
+    // Lessons that have EVER paid out XP. Unlike completedLessons it is never reset, so passing
+    // the same lesson again on a new path can never earn XP twice.
+    xpAwardedFor: {
+      type: [String],
+      default: [],
+    },
     // The quiz the learner is answering right now, with its answers. Server-only: never sent to a browser.
     pendingQuiz: {
       type: mongoose.Schema.Types.Mixed,

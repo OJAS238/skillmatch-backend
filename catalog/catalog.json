@@ -1,6 +1,6 @@
 {
   "catalogVersion": 1,
-  "updatedOn": "2026-12-20",
+  "updatedOn": "2026-12-28",
   "rules": {
     "onlyReviewedLessonsAreUsed": true,
     "durationMinIsRoundedUp": true,
@@ -1435,8 +1435,1148 @@
       "id": "frontend-2",
       "track": "frontend",
       "title": "HTML/CSS Essentials",
-      "status": "planned",
-      "lessons": []
+      "status": "available",
+      "lessons": [
+        {
+          "id": "frontend-2-1",
+          "title": "Style your page with CSS",
+          "reviewed": true,
+          "targetLevel": "beginner",
+          "goals": [
+            "Link an external stylesheet",
+            "Style elements by class and id",
+            "Set a font with a fallback"
+          ],
+          "openItems": [
+            "Screen-off test pending."
+          ],
+          "formatFallbacks": {
+            "auditory": "video"
+          },
+          "formatComingSoon": [
+            "auditory"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "CSS describes how an HTML document looks: HTML gives the structure and CSS gives the style.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "CSS can be added inline with the style attribute, internally with a style element, or from an external file.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "An external stylesheet is linked inside head with a link element using rel=\"stylesheet\" and href, and one file can style many pages.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "An id selector starts with # and targets one specific element.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 5,
+              "tier": "core",
+              "text": "A class selector starts with a dot and styles every element in that class.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 6,
+              "tier": "core",
+              "text": "font-family can list several fonts; the browser uses the next one if the earlier one is not available.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "wRNinF7YQqQ",
+                "title": "Learn CSS in 1 hour 🎨",
+                "channel": "Bro Code",
+                "language": "English",
+                "durationSec": 3600,
+                "viewsAtReview": 2595860,
+                "viewsCheckedOn": "2026-12-28"
+              },
+              "durationMin": 12,
+              "segments": [
+                {
+                  "label": "What CSS is, three ways to add it, ids and classes",
+                  "startSec": 22,
+                  "endSec": 631
+                },
+                {
+                  "label": "Font family and fallbacks",
+                  "startSec": 681,
+                  "endSec": 727
+                },
+                {
+                  "label": "Font style, weight and size",
+                  "startSec": 806,
+                  "endSec": 848
+                }
+              ],
+              "whySelected": "One beginner video that shows external stylesheets, ids, classes and font fallbacks on screen. Only the CSS basics and fonts parts are used.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "Text editor setup and Google Fonts are skipped. The video previews with Live Server; refresh manually if not using it.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-2-1-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "In the video's house analogy, what does CSS add?",
+                    "options": [
+                      "The frame",
+                      "The style, such as colours and decoration",
+                      "The plumbing",
+                      "The electricity"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "HTML is the frame, CSS is the style and JavaScript the functionality.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 40,
+                      "endSec": 64,
+                      "label": "0:40-1:04"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-1-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Which attribute applies CSS inline to one element?",
+                    "options": [
+                      "style",
+                      "class",
+                      "css",
+                      "rel"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "Inline CSS goes in the style attribute of the opening tag.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 129,
+                      "endSec": 157,
+                      "label": "2:09-2:37"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-1-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Why does the video prefer an external stylesheet?",
+                    "options": [
+                      "It needs no link element",
+                      "One file can be reused by many HTML pages",
+                      "It only affects one element",
+                      "It replaces the HTML file"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "One change in the shared file applies to every page that links it.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 410,
+                      "endSec": 490,
+                      "label": "6:50-8:10"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-1-video-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "Which selector targets the element with id=\"p1\"?",
+                    "options": [
+                      ".p1",
+                      "p1",
+                      "#p1",
+                      "*p1"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "An id selector starts with #.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 499,
+                      "endSec": 540,
+                      "label": "8:19-9:00"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-1-video-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "What does the selector .odd target?",
+                    "options": [
+                      "Only the element with id odd",
+                      "Every element with class odd",
+                      "Every odd-numbered element on the page",
+                      "All div elements"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "A dot selects by class name.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 569,
+                      "endSec": 625,
+                      "label": "9:29-10:25"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-1-video-q6",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "Why list more than one font in font-family?",
+                    "options": [
+                      "To mix letters from each",
+                      "So a backup is used if the first is not available",
+                      "To make text bold",
+                      "CSS requires exactly three"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Extra fonts are fallbacks.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 703,
+                      "endSec": 720,
+                      "label": "11:43-12:00"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 15,
+              "title": "Style your first page with an external stylesheet",
+              "steps": [
+                "In your my-first-site folder, create a file named style.css next to index.html.",
+                "Inside <head> in index.html, add <link rel=\"stylesheet\" href=\"style.css\">.",
+                "In style.css, give the h1 a colour of your choice. Save and refresh the page.",
+                "Add class=\"note\" to your paragraph and id=\"title\" to your heading.",
+                "In style.css, style .note with a background colour and #title with text-align: center.",
+                "Set font-family: Verdana, sans-serif on body. Save and refresh."
+              ],
+              "guideClips": [
+                {
+                  "forSteps": "1-2",
+                  "videoId": "wRNinF7YQqQ",
+                  "startSec": 345,
+                  "endSec": 410
+                },
+                {
+                  "forSteps": "4-5",
+                  "videoId": "wRNinF7YQqQ",
+                  "startSec": 499,
+                  "endSec": 625
+                },
+                {
+                  "forSteps": "6",
+                  "videoId": "wRNinF7YQqQ",
+                  "startSec": 681,
+                  "endSec": 720
+                }
+              ],
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-2-1-task-q1",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Which value of rel links a CSS file?",
+                    "options": [
+                      "stylesheet",
+                      "style",
+                      "css",
+                      "link"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The link uses rel=\"stylesheet\".",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-1-task-q2",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "Which selector did you use for class=\"note\"?",
+                    "options": [
+                      "#note",
+                      ".note",
+                      "note",
+                      "@note"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Classes are selected with a dot.",
+                    "evidence": {
+                      "taskStep": 5,
+                      "label": "Task step 5"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-1-task-q3",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "Which selector did you use for id=\"title\"?",
+                    "options": [
+                      ".title",
+                      "title:",
+                      "#title",
+                      "*title"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Ids are selected with #.",
+                    "evidence": {
+                      "taskStep": 5,
+                      "label": "Task step 5"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-1-task-q4",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "In font-family: Verdana, sans-serif, when is sans-serif used?",
+                    "options": [
+                      "Always",
+                      "Only for headings",
+                      "When Verdana is not available",
+                      "Never"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "It is the fallback.",
+                    "evidence": {
+                      "taskStep": 6,
+                      "label": "Task step 6"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "reviewedBy": "Ojas Babbar",
+          "reviewedOn": "2026-12-28"
+        },
+        {
+          "id": "frontend-2-2",
+          "title": "Borders, padding and margins",
+          "reviewed": true,
+          "targetLevel": "beginner",
+          "goals": [
+            "Add borders to elements",
+            "Tell padding and margin apart",
+            "Read the box model in Inspect"
+          ],
+          "openItems": [
+            "Screen-off test pending."
+          ],
+          "formatFallbacks": {
+            "auditory": "video"
+          },
+          "formatComingSoon": [
+            "auditory"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "A border appears once border-style is set (the default is none); width and color can also be set.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "border-radius rounds the corners of an element.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "A single side can be styled, for example border-left-width or border-top-style.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "Padding is the space between an element's content and its border.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 5,
+              "tier": "core",
+              "text": "Margin is the space outside an element's border.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 6,
+              "tier": "core",
+              "text": "Setting both margin-left and margin-right to auto centres a block element horizontally.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 7,
+              "tier": "core",
+              "text": "Inspecting an element in the browser shows a box diagram of its content, padding, border and margin.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "wRNinF7YQqQ",
+                "title": "Learn CSS in 1 hour 🎨",
+                "channel": "Bro Code",
+                "language": "English",
+                "durationSec": 3600,
+                "viewsAtReview": 2595860,
+                "viewsCheckedOn": "2026-12-28"
+              },
+              "durationMin": 8,
+              "segments": [
+                {
+                  "label": "Borders",
+                  "startSec": 860,
+                  "endSec": 1005
+                },
+                {
+                  "label": "Margins, padding and the box model",
+                  "startSec": 1254,
+                  "endSec": 1531
+                }
+              ],
+              "whySelected": "Shows borders, the difference between padding and margin, and the inspect box diagram with live changes.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "At about 23:37 the narration says margin-left pushes the element to the left; it actually pushes it to the right. No question uses that line.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-2-2-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What is the default border style?",
+                    "options": [
+                      "solid",
+                      "none",
+                      "dashed",
+                      "double"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "No border shows until a style is set.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 865,
+                      "endSec": 884,
+                      "label": "14:25-14:44"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-2-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Which property rounds the corners?",
+                    "options": [
+                      "border-radius",
+                      "border-round",
+                      "border-style",
+                      "padding"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "A higher radius gives smoother corners.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 905,
+                      "endSec": 914,
+                      "label": "15:05-15:14"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-2-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Which property changes only the left border's width?",
+                    "options": [
+                      "border-width-left",
+                      "left-border",
+                      "border-left-width",
+                      "width-left"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "The side name comes after border.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 962,
+                      "endSec": 977,
+                      "label": "16:02-16:17"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-2-video-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "Where is padding?",
+                    "options": [
+                      "Outside the border",
+                      "Between the content and the border",
+                      "Between two pages",
+                      "Inside the border line itself"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Padding is inside the border.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 1366,
+                      "endSec": 1393,
+                      "label": "22:46-23:13"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-2-video-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "Where is margin?",
+                    "options": [
+                      "Between the content and the border",
+                      "Outside the border",
+                      "Inside the text",
+                      "Only above the page"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Margin is the space around the element.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 1356,
+                      "endSec": 1366,
+                      "label": "22:36-22:46"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-2-video-q6",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "What happens when margin-left and margin-right are both auto?",
+                    "options": [
+                      "The element is hidden",
+                      "It sticks to the right",
+                      "It is centred horizontally",
+                      "Its padding doubles"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Equal automatic margins centre it.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 1497,
+                      "endSec": 1508,
+                      "label": "24:57-25:08"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-2-video-q7",
+                    "keyPoint": 7,
+                    "tier": "core",
+                    "question": "How does the video show an element's box diagram?",
+                    "options": [
+                      "Right click and Inspect",
+                      "Double click the file",
+                      "Refresh the page",
+                      "Hover over the tab"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The diagram is in the inspect panel.",
+                    "evidence": {
+                      "videoId": "wRNinF7YQqQ",
+                      "startSec": 1508,
+                      "endSec": 1531,
+                      "label": "25:08-25:31"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 12,
+              "title": "Build two boxes and read the box model",
+              "steps": [
+                "In index.html, add two <div class=\"box\"> elements inside <body>, each with a short line of text.",
+                "In style.css, give .box width: 200px and a background colour.",
+                "Give the first box id=\"first\". Style #first with border: 5px solid black.",
+                "Add padding: 20px to #first. Save, refresh and compare the two boxes.",
+                "Add margin: 30px to #first and see how the space around it changes.",
+                "Right-click the first box, choose Inspect, and find the box model diagram. Check it shows width 200, padding 20, border 5 and margin 30."
+              ],
+              "guideClips": [
+                {
+                  "forSteps": "3",
+                  "videoId": "wRNinF7YQqQ",
+                  "startSec": 865,
+                  "endSec": 900
+                },
+                {
+                  "forSteps": "4-5",
+                  "videoId": "wRNinF7YQqQ",
+                  "startSec": 1366,
+                  "endSec": 1406
+                },
+                {
+                  "forSteps": "6",
+                  "videoId": "wRNinF7YQqQ",
+                  "startSec": 1506,
+                  "endSec": 1525
+                }
+              ],
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-2-2-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Which value gave #first a continuous line border?",
+                    "options": [
+                      "none",
+                      "solid",
+                      "auto",
+                      "block"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "border: 5px solid black.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-2-task-q2",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "Which property added space between the text and the border?",
+                    "options": [
+                      "margin",
+                      "border",
+                      "padding",
+                      "width"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Padding is inside the border.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-2-task-q3",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "Which property added space outside the border?",
+                    "options": [
+                      "padding",
+                      "margin",
+                      "border-radius",
+                      "width"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Margin is outside.",
+                    "evidence": {
+                      "taskStep": 5,
+                      "label": "Task step 5"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-2-task-q4",
+                    "keyPoint": 7,
+                    "tier": "core",
+                    "question": "Where did you read the box model numbers?",
+                    "options": [
+                      "In style.css",
+                      "In the Inspect panel",
+                      "In the browser's address bar",
+                      "In index.html"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Inspect shows the diagram.",
+                    "evidence": {
+                      "taskStep": 6,
+                      "label": "Task step 6"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "reviewedBy": "Ojas Babbar",
+          "reviewedOn": "2026-12-28"
+        },
+        {
+          "id": "frontend-2-3",
+          "title": "Lay out a page with Flexbox",
+          "reviewed": true,
+          "targetLevel": "beginner",
+          "goals": [
+            "Line up items with display: flex",
+            "Align items on both axes",
+            "Space and wrap items"
+          ],
+          "openItems": [
+            "Screen-off test pending."
+          ],
+          "formatFallbacks": {
+            "auditory": "video"
+          },
+          "formatComingSoon": [
+            "auditory"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "display: flex goes on the parent and places its children in a row by default.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "justify-content positions items along the main axis, for example flex-start, center, flex-end or space-between.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "align-items positions items along the cross axis.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "flex-direction: column turns the main axis to run top to bottom.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 5,
+              "tier": "core",
+              "text": "gap adds space between flex items.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 6,
+              "tier": "core",
+              "text": "flex-wrap: wrap lets items move to a new line when there is not enough room.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "wsTv9y931o8",
+                "title": "Learn CSS Flexbox in 20 Minutes (Course)",
+                "channel": "coding2GO",
+                "language": "English",
+                "durationSec": 1237
+              },
+              "durationMin": 8,
+              "segments": [
+                {
+                  "label": "display: flex and justify-content",
+                  "startSec": 49,
+                  "endSec": 167
+                },
+                {
+                  "label": "align-items and spacing values",
+                  "startSec": 177,
+                  "endSec": 306
+                },
+                {
+                  "label": "flex-direction, gap and wrap",
+                  "startSec": 333,
+                  "endSec": 514
+                }
+              ],
+              "whySelected": "Focused flexbox explainer with on-screen diagrams of the two axes. Only the beginner properties are used.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "The course promotion, align-content, grow and shrink, align-self and grid are skipped.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-2-3-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Which element gets display: flex to line up boxes?",
+                    "options": [
+                      "Each box",
+                      "The parent of the boxes",
+                      "The head element",
+                      "The stylesheet link"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Flexbox is set on the container.",
+                    "evidence": {
+                      "videoId": "wsTv9y931o8",
+                      "startSec": 72,
+                      "endSec": 100,
+                      "label": "1:12-1:40"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-3-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Which property centres items along the main axis?",
+                    "options": [
+                      "align-items",
+                      "justify-content",
+                      "flex-wrap",
+                      "gap"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "justify-content: center.",
+                    "evidence": {
+                      "videoId": "wsTv9y931o8",
+                      "startSec": 136,
+                      "endSec": 166,
+                      "label": "2:16-2:46"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-3-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "In the default row direction, which property centres items vertically?",
+                    "options": [
+                      "justify-content",
+                      "flex-direction",
+                      "align-items",
+                      "gap"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Vertical is the cross axis in a row.",
+                    "evidence": {
+                      "videoId": "wsTv9y931o8",
+                      "startSec": 177,
+                      "endSec": 220,
+                      "label": "2:57-3:40"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-3-video-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "After flex-direction: column, which way does the main axis run?",
+                    "options": [
+                      "Left to right",
+                      "Top to bottom",
+                      "Right to left",
+                      "It disappears"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Column turns the main axis vertical.",
+                    "evidence": {
+                      "videoId": "wsTv9y931o8",
+                      "startSec": 373,
+                      "endSec": 416,
+                      "label": "6:13-6:56"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-3-video-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "What does gap do?",
+                    "options": [
+                      "Adds space between flex items",
+                      "Adds space inside each item",
+                      "Rounds corners",
+                      "Wraps items"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "Gap replaces margins between items.",
+                    "evidence": {
+                      "videoId": "wsTv9y931o8",
+                      "startSec": 462,
+                      "endSec": 478,
+                      "label": "7:42-7:58"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-3-video-q6",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "What does flex-wrap: wrap do when space runs out?",
+                    "options": [
+                      "Hides items",
+                      "Moves items to the next line",
+                      "Stops resizing the window",
+                      "Makes a column only"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Items flow to the next line.",
+                    "evidence": {
+                      "videoId": "wsTv9y931o8",
+                      "startSec": 478,
+                      "endSec": 503,
+                      "label": "7:58-8:23"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 15,
+              "title": "Arrange boxes with Flexbox",
+              "steps": [
+                "Create flex.html with a div with class=\"row\" holding three divs with class=\"box\". Add a border to .box and open the file.",
+                "Add display: flex to .row and refresh. The boxes now sit side by side.",
+                "Add justify-content: space-between to .row, then try center.",
+                "Give .row a min-height of 300px and add align-items: center.",
+                "Add flex-direction: column, see what changes, then set it back to row.",
+                "Add gap: 20px and flex-wrap: wrap, give .box a width of 200px, then narrow the window."
+              ],
+              "guideClips": [
+                {
+                  "forSteps": "2-3",
+                  "videoId": "wsTv9y931o8",
+                  "startSec": 72,
+                  "endSec": 166
+                },
+                {
+                  "forSteps": "4",
+                  "videoId": "wsTv9y931o8",
+                  "startSec": 174,
+                  "endSec": 220
+                },
+                {
+                  "forSteps": "5",
+                  "videoId": "wsTv9y931o8",
+                  "startSec": 336,
+                  "endSec": 416
+                },
+                {
+                  "forSteps": "6",
+                  "videoId": "wsTv9y931o8",
+                  "startSec": 462,
+                  "endSec": 503
+                }
+              ],
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "frontend-2-3-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Which element did you give display: flex?",
+                    "options": [
+                      ".row",
+                      ".box",
+                      "body tag only",
+                      "head"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The parent is .row.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-3-task-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Which value pushed the outer boxes to the edges?",
+                    "options": [
+                      "center",
+                      "space-between",
+                      "flex-start",
+                      "wrap"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "space-between puts first and last at the edges.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-3-task-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Which property centred the boxes vertically in the tall row?",
+                    "options": [
+                      "justify-content",
+                      "align-items",
+                      "gap",
+                      "flex-wrap"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "align-items works on the cross axis.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-3-task-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "What did flex-direction: column do?",
+                    "options": [
+                      "Stacked the boxes",
+                      "Reversed their order",
+                      "Removed borders",
+                      "Made them overlap"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "They sit on top of each other.",
+                    "evidence": {
+                      "taskStep": 5,
+                      "label": "Task step 5"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-3-task-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "Which property put 20px of space between the boxes?",
+                    "options": [
+                      "gap",
+                      "padding",
+                      "width",
+                      "min-height"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "gap spaces flex items.",
+                    "evidence": {
+                      "taskStep": 6,
+                      "label": "Task step 6"
+                    }
+                  },
+                  {
+                    "id": "frontend-2-3-task-q6",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "Which property let the boxes move to a new line?",
+                    "options": [
+                      "gap",
+                      "flex-wrap",
+                      "align-items",
+                      "width"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "flex-wrap: wrap.",
+                    "evidence": {
+                      "taskStep": 6,
+                      "label": "Task step 6"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "reviewedBy": "Ojas Babbar",
+          "reviewedOn": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "frontend-3",
