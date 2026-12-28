@@ -5,6 +5,9 @@ import User from '../models/User.js';
 
 const router = express.Router();
 
+// Text fields must really be text and stay short (bcrypt only reads the first 72 characters)
+const isShortText = (v, max) => typeof v === 'string' && v.length <= max;
+
 // Helper: Sign JWT Token
 const generateToken = (userId) => {
   const secret = process.env.JWT_SECRET || 'fallback_secret_key_change_me';
@@ -21,7 +24,7 @@ router.post('/register', async (req, res) => {
     const { name, email, password } = req.body;
 
     // Simple validation
-    if (!name || !email || !password) {
+    if (!name || !email || !password || !isShortText(name, 50) || !isShortText(email, 100) || !isShortText(password, 72)) {
       return res.status(400).json({
         success: false,
         message: 'Please provide all required fields (name, email, password).',
@@ -76,7 +79,7 @@ router.post('/login', async (req, res) => {
     const { email, password } = req.body;
 
     // Simple validation
-    if (!email || !password) {
+    if (!email || !password || !isShortText(email, 100) || !isShortText(password, 72)) {
       return res.status(400).json({
         success: false,
         message: 'Please provide both email and password fields.',
@@ -128,10 +131,10 @@ router.post('/name-login', async (req, res) => {
   try {
     const { name } = req.body;
 
-    if (!name || !name.trim()) {
+    if (!isShortText(name, 50) || !name.trim()) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide a name.',
+        message: 'Please provide a name of up to 50 characters.',
       });
     }
 

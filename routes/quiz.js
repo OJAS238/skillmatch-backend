@@ -9,8 +9,17 @@ import { askGroq } from '../utils/groq.js';
 import { QuizError, generateQuiz, toClientQuiz } from '../utils/quizBuilder.js';
 import { checkAgainstQuiz, gradeQuiz, parseAnswers } from '../utils/quizGrader.js';
 import { computeRank, computeStreak, lessonXp } from '../utils/progress.js';
+import { rateLimit } from '../utils/rateLimit.js';
 
 const router = express.Router();
+
+// Limits on the routes that call the AI (Day 24). Per learner, plus a wider limit per network
+// so that a classroom sharing one IP address is not blocked.
+const WINDOW_MS = 10 * 60 * 1000;
+const byLearner = (req) => (typeof req.body?.userId === 'string' && mongoose.isValidObjectId(req.body.userId) ? req.body.userId : req.ip);
+const networkLimit = rateLimit({ windowMs: WINDOW_MS, max: 200 });
+const generateLimit = rateLimit({ windowMs: WINDOW_MS, max: 8, keyOf: byLearner });
+const quizLimit = rateLimit({ windowMs: WINDOW_MS, max: 20, keyOf: byLearner });
 
 // Turns raw form values like "backend" or "ui design" into "Backend" / "Ui Design"
 // so the topic reads correctly wherever it's displayed across the app.
@@ -26,7 +35,7 @@ function capitalizeWords(str) {
 // POST /api/quiz/generate
 // Builds the learner's path from the reviewed catalog. The AI only orders lessons and writes
 // reasons; the server decides which lessons are allowed and checks everything the AI returns.
-router.post('/generate', async (req, res) => {
+router.post('/generate', networkLimit, generateLimit, async (req, res) => {
   try {
     const { userId, answers } = req.body;
 
@@ -110,7 +119,7 @@ router.post('/generate', async (req, res) => {
 // POST /api/quiz/lesson/quiz
 // Builds 3 questions from the lesson's reviewed key points and keeps them (with answers) on the user.
 // The browser receives the questions only: grading happens on the server (Day 18).
-router.post('/lesson/quiz', async (req, res) => {
+router.post('/lesson/quiz', networkLimit, quizLimit, async (req, res) => {
   try {
     const { userId, lessonId, variantId } = req.body;
 
@@ -124,7 +133,7 @@ router.post('/lesson/quiz', async (req, res) => {
       return res.status(400).json({ success: false, message: 'variantId must be text.' });
     }
 
-    const user = await User.findById(userId).select('learningPath').lean();
+    const user = await User.findById(userId).select('learningPath pendingQuiz').lean();
     if (!user) {
       return res.status(404).json({ success: false, message: 'User not found in database.' });
     }
@@ -135,6 +144,14 @@ router.post('/lesson/quiz', async (req, res) => {
       : null;
     if (!inPath) {
       return res.status(404).json({ success: false, message: 'That lesson is not in your learning path.' });
+    }
+
+    // Opening the same quiz again returns the saved one, with no new AI call.
+    // Submitting clears it, so a retry still gets fresh questions.
+    const saved = user.pendingQuiz;
+    const wantedVariant = variantId || inPath.variantId;
+    if (saved && saved.lessonId === lessonId && saved.variantId === wantedVariant && new Date(saved.expiresAt).getTime() > Date.now()) {
+      return res.json({ success: true, quiz: toClientQuiz(saved) });
     }
 
     let pending;

@@ -41,7 +41,8 @@ const corsOptions = {
 app.use(cors(corsOptions));
 
 // 2. Body Parser Middleware
-app.use(express.json());
+app.set('trust proxy', 1); // Render sits behind one proxy; without this every visitor has the same IP
+app.use(express.json({ limit: '10kb' }));
 
 // 3. Database Connection
 const mongoURI = process.env.MONGODB_URI;
@@ -66,10 +67,11 @@ app.use('/api/leaderboard', leaderboardRoutes);
 // 5. Global Error Handler Middleware (Must be below routes)
 app.use((err, req, res, next) => {
   console.error("🚨 CRITICAL BACKEND ERROR:", err);
-  res.status(500).json({
+  // Bad or oversized request bodies carry their own 4xx status
+  const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+  res.status(status).json({
     success: false,
-    message: 'An internal server error occurred.',
-    error: err.message,
+    message: status === 413 ? 'That request is too large.' : status < 500 ? 'The request could not be read.' : 'An internal server error occurred.',
   });
 });
 

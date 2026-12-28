@@ -108,3 +108,16 @@ test('the User model never puts pendingQuiz or answers into JSON', () => {
   const text = JSON.stringify(doc);                                              // ...but never sent
   assert.ok(!text.includes('pendingQuiz') && !text.includes('answerIndex') && !text.includes('secret'));
 });
+test('opening the same quiz again returns the saved one', async () => {
+  const original = User.findById;
+  const saved = { quizId: 'saved-quiz', lessonId: 'frontend-1-1', variantId: 'video', source: 'ai', expiresAt: new Date(Date.now() + 60000), questions: [] };
+  User.findById = () => ({ select: () => ({ lean: async () => ({ learningPath, pendingQuiz: saved }) }) });
+  stored = null;
+  try {
+    const body = await (await post({ userId: USER, lessonId: 'frontend-1-1' })).json();
+    assert.strictEqual(body.quiz.quizId, 'saved-quiz');
+    assert.strictEqual(stored, null); // nothing new was built or saved
+  } finally {
+    User.findById = original;
+  }
+});
