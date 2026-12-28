@@ -8,8 +8,9 @@ import { TrackUnavailableError } from '../utils/planner.js';
 import { askGroq } from '../utils/groq.js';
 import { QuizError, generateQuiz, toClientQuiz } from '../utils/quizBuilder.js';
 import { checkAgainstQuiz, gradeQuiz, parseAnswers } from '../utils/quizGrader.js';
-import { computeRank, computeStreak, lessonXp } from '../utils/progress.js';
+import { computeRank, computeStreak, lessonXp, levelInfo } from '../utils/progress.js';
 import { rateLimit } from '../utils/rateLimit.js';
+import { quizBank } from '../utils/quizCache.js';
 
 const router = express.Router();
 
@@ -161,6 +162,7 @@ router.post('/lesson/quiz', networkLimit, quizLimit, async (req, res) => {
         lessonId,
         variantId: variantId || inPath.variantId,
         askAi: process.env.GROQ_API_KEY ? askGroq : null,
+        bank: quizBank,
       });
     } catch (e) {
       if (e instanceof QuizError) {
@@ -309,6 +311,7 @@ router.post('/lesson/submit', async (req, res) => {
         xpAwarded,
         alreadyCompleted,
         totalXp: fresh.xp,
+        level: levelInfo(fresh.xp).level,
         rank,
         streak: fresh.streak,
         review: graded.review,

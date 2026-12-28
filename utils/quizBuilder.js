@@ -9,6 +9,7 @@
 // The saved quiz keeps the answers. toClientQuiz() is the only thing a browser ever receives.
 
 import crypto from 'node:crypto';
+import { bankKey } from './quizCache.js';
 
 export const QUESTIONS_PER_QUIZ = 3;
 export const QUIZ_TTL_MS = 2 * 60 * 60 * 1000; // a quiz can be answered for 2 hours
@@ -131,7 +132,7 @@ export function shuffleOptions(q, rng = secureRandom) {
  * @returns the quiz to store on the user (answers included): { quizId, lessonId, variantId, source, ... }
  * @throws QuizError when the lesson or variant does not exist, or nothing can be asked
  */
-export async function generateQuiz({ catalog, lessonId, variantId, askAi, rng = secureRandom, now = new Date() }) {
+export async function generateQuiz({ catalog, lessonId, variantId, askAi, bank = null, rng = secureRandom, now = new Date() }) {
   const lesson = catalog.getLesson(lessonId);
   if (!lesson) throw new QuizError('LESSON_NOT_FOUND', 'That lesson is not in the catalog.');
   const variant = lesson.variants.find((v) => v.id === variantId);
@@ -141,36 +142,58 @@ export async function generateQuiz({ catalog, lessonId, variantId, askAi, rng = 
   if (selected.length === 0) throw new QuizError('NO_KEY_POINTS', 'This lesson has no key points to ask about.');
 
   const notes = [];
-  let questions = null;
-  let source = 'catalog';
+  const bySelected = new Map(); // key point id -> question (before the options are shuffled)
+  let usedCatalog = false;
 
-  if (typeof askAi === 'function') {
-    const userPrompt = buildQuizPrompt(lesson, selected);
-    for (let attempt = 1; attempt <= MAX_AI_ATTEMPTS && !questions; attempt++) {
-      try {
-        const check = validateAiQuiz(await askAi(QUIZ_SYSTEM_PROMPT, userPrompt), selected);
-        if (check.ok) {
-          questions = check.questions;
-          source = 'ai';
-        } else notes.push(`AI quiz ${attempt} rejected: ${check.problem}`);
-      } catch (e) {
-        notes.push(`AI call ${attempt} failed: ${e.message}`);
+  // 1. Key points whose bank is full are answered from the bank: no AI call for them (Day 24)
+  const missing = [];
+  for (const kp of selected) {
+    const stored = bank ? bank.pick(bankKey(lessonId, variantId, kp), rng) : null;
+    if (stored) bySelected.set(kp.id, stored);
+    else missing.push(kp);
+  }
+  const reusedFromBank = bySelected.size; // questions that cost no AI call
+
+  // 2. Ask the AI only for the rest; validated answers also go into the bank
+  if (missing.length > 0) {
+    let aiQuestions = null;
+    if (typeof askAi === 'function') {
+      const userPrompt = buildQuizPrompt(lesson, missing);
+      for (let attempt = 1; attempt <= MAX_AI_ATTEMPTS && !aiQuestions; attempt++) {
+        try {
+          const check = validateAiQuiz(await askAi(QUIZ_SYSTEM_PROMPT, userPrompt), missing);
+          if (check.ok) aiQuestions = check.questions;
+          else notes.push(`AI quiz ${attempt} rejected: ${check.problem}`);
+        } catch (e) {
+          notes.push(`AI call ${attempt} failed: ${e.message}`);
+        }
+      }
+      if (!aiQuestions) notes.push('Using reviewed catalog questions');
+    } else {
+      notes.push('AI not configured; reviewed catalog questions');
+    }
+
+    const wrote = aiQuestions || pickFallbackQuestions(variant, missing, rng);
+    if (aiQuestions && bank) {
+      for (const q of aiQuestions) {
+        const kp = missing.find((k) => k.id === q.keyPoint);
+        if (kp) bank.add(bankKey(lessonId, variantId, kp), q);
       }
     }
-    if (!questions) notes.push('Using reviewed catalog questions');
-  } else {
-    notes.push('AI not configured; reviewed catalog questions');
+    if (!aiQuestions) usedCatalog = true;
+    for (const q of wrote) bySelected.set(q.keyPoint, q);
   }
 
-  if (!questions) {
-    questions = pickFallbackQuestions(variant, selected, rng);
-    if (questions.length === 0) throw new QuizError('NO_QUESTIONS', 'No questions are available for this lesson yet.');
-  }
+  // 3. Back into key point order
+  const questions = selected.map((kp) => bySelected.get(kp.id)).filter(Boolean);
+  if (questions.length === 0) throw new QuizError('NO_QUESTIONS', 'No questions are available for this lesson yet.');
+  const source = usedCatalog ? 'catalog' : 'ai'; // 'ai' = written by the AI from key points (now or earlier); 'catalog' = at least one reviewed question
 
   return {
     quizId: crypto.randomUUID(),
     lessonId,
     variantId,
+    reusedFromBank,
     source, // 'ai' = written by the AI from key points; 'catalog' = reviewed questions
     notes,
     createdAt: now,
