@@ -10,12 +10,18 @@ import { loadCatalog, CatalogError } from '../catalog/catalogLoader.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const FILE = path.join(__dirname, '../catalog/catalog.json');
-const fresh = () => JSON.parse(fs.readFileSync(FILE, 'utf8'));
+const real = () => JSON.parse(fs.readFileSync(FILE, 'utf8'));
+// Most tests only need node 1, so later nodes are reset to empty 'planned' ones.
+const fresh = () => {
+  const d = real();
+  d.nodes = d.nodes.map((n, i) => (i === 0 ? n : { ...n, status: 'planned', lessons: [] }));
+  return d;
+};
 const lesson = (d, i = 0) => d.nodes[0].lessons[i];
 const errorsOf = (d) => validateCatalog(d).errors.join('\n');
 
 test('the real catalog passes', () => {
-  assert.deepStrictEqual(validateCatalog(fresh()).errors, []);
+  assert.deepStrictEqual(validateCatalog(real()).errors, []);
 });
 
 test('duplicate lesson id is rejected', () => {

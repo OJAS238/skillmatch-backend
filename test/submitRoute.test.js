@@ -275,3 +275,77 @@ test('whole journey: assessment -> path -> quiz -> pass -> XP, saved in the real
   assert.strictEqual(saved.learningPath.lessons.length, 3);
   assert.strictEqual(saved.completedLessons[0].lessonId, first.lessonId);
 });
+
+// ---------------- Day 20: progress belongs to the current path, XP is paid once ever ----------------
+const ASSESSMENT = { course_track: 'frontend', level: 'beginner', primary_goal: 'career', commitment: 'casual', learning_style: 'visual' };
+const regenerate = (id, a = ASSESSMENT) => post('/generate', { userId: id, answers: a });
+async function passLesson(id, lessonId) {
+  const q = await startQuiz(id, lessonId);
+  return (await submit(id, q.client, answerSheet(q.stored))).body.result;
+}
+const newUser = async () => { const u = await User.create({ name: '__skillmatch_test__' }); created.push(u._id); return String(u._id); };
+
+test('a new path clears progress but keeps XP, and passing the same lessons again pays nothing', { skip }, async () => {
+  const id = await newUser();
+  await regenerate(id);
+  const first = await passLesson(id, 'frontend-1-1');
+  const second = await passLesson(id, 'frontend-1-2');
+  assert.deepStrictEqual([first.xpAwarded, second.xpAwarded], [50, 75]);
+  let u = await dbUser(id);
+  assert.deepStrictEqual([u.xp, u.completedLessons.length, u.nodesVisited], [125, 2, 2]);
+
+  await startQuiz(id, 'frontend-1-3');                       // leave a quiz open too
+  const gen = await regenerate(id, { ...ASSESSMENT, learning_style: 'kinesthetic' });
+  assert.strictEqual(gen.status, 200);
+  u = await dbUser(id);
+  assert.deepStrictEqual([u.xp, u.completedLessons.length, u.nodesVisited, u.pendingQuiz], [125, 0, 0, null]); // progress reset, XP kept
+  assert.deepStrictEqual([...u.xpAwardedFor].sort(), ['frontend-1-1', 'frontend-1-2']);
+
+  const again = await passLesson(id, 'frontend-1-1');       // the farming attempt
+  assert.deepStrictEqual([again.passed, again.xpAwarded, again.alreadyCompleted, again.totalXp], [true, 0, false, 125]);
+  u = await dbUser(id);
+  assert.deepStrictEqual([u.xp, u.completedLessons.length], [125, 1]);                 // progress counts on the new path...
+  assert.strictEqual(u.completedLessons[0].xp, 0);                                     // ...but it paid nothing
+  const fresh = await passLesson(id, 'frontend-1-3');       // a lesson never passed before still pays
+  assert.strictEqual(fresh.xpAwarded, 100);
+  assert.strictEqual((await dbUser(id)).xp, 225);
+});
+
+test('XP cannot be farmed by regenerating and re-passing in a loop', { skip }, async () => {
+  const id = await newUser();
+  for (let round = 0; round < 4; round++) {
+    await regenerate(id);
+    await passLesson(id, 'frontend-1-1');
+  }
+  const u = await dbUser(id);
+  assert.strictEqual(u.xp, 50);                              // paid once, in round one
+  assert.deepStrictEqual(u.xpAwardedFor, ['frontend-1-1']);
+});
+
+test('an account that finished lessons before the XP record existed is not paid again', { skip }, async () => {
+  const { insertedId } = await User.collection.insertOne({
+    name: '__skillmatch_test__', xp: 50, streak: 1, rank: 'Novice', nodesVisited: 1, focusTime: 0, pendingQuiz: null,
+    completedLessons: [{ lessonId: 'frontend-1-1', xp: 50, score: 3, total: 3 }],   // old shape: no xpAwardedFor field at all
+    learningPath: { lessons: [{ lessonId: 'frontend-1-1', variantId: 'video', xp: 50 }] },
+  });
+  created.push(insertedId);
+  const id = String(insertedId);
+
+  const same = await passLesson(id, 'frontend-1-1');         // before any regeneration
+  assert.deepStrictEqual([same.xpAwarded, same.alreadyCompleted], [0, true]);
+
+  await regenerate(id);                                      // the regeneration saves their paid lessons first
+  assert.ok((await dbUser(id)).xpAwardedFor.includes('frontend-1-1'));
+  const after = await passLesson(id, 'frontend-1-1');
+  assert.strictEqual(after.xpAwarded, 0);
+  assert.strictEqual((await dbUser(id)).xp, 50);
+});
+
+test('completedLessons is visible in the user object the app loads, the XP ledger is harmless', { skip }, async () => {
+  const id = await newUser();
+  await regenerate(id);
+  await passLesson(id, 'frontend-1-1');
+  const json = JSON.parse(JSON.stringify(await User.findById(id)));
+  assert.deepStrictEqual(json.completedLessons.map((c) => c.lessonId), ['frontend-1-1']);
+  assert.ok(!('pendingQuiz' in json));
+});

@@ -8,7 +8,12 @@ import { generatePath } from '../utils/pathGenerator.js';
 import { eligibleLessons, finaliseOrder, validateAiPlan, TrackUnavailableError } from '../utils/planner.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const raw = () => JSON.parse(fs.readFileSync(path.join(__dirname, '../catalog/catalog.json'), 'utf8'));
+// These tests are written for node 1 only, so later nodes are reset to empty 'planned' ones.
+const raw = () => {
+  const d = JSON.parse(fs.readFileSync(path.join(__dirname, '../catalog/catalog.json'), 'utf8'));
+  d.nodes = d.nodes.map((n, i) => (i === 0 ? n : { ...n, status: 'planned', lessons: [] }));
+  return d;
+};
 const catalog = loadCatalog({ data: raw(), quiet: true });
 
 const learner = (o = {}) => ({
