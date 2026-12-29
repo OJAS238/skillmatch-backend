@@ -553,7 +553,7 @@
           "keyPointsAuthorship": "AI-drafted wording, verified by the reviewer against the videos",
           "reviewed": true,
           "reviewedOn": "2026-12-20",
-          "reviewedBy": "Ojas",
+          "reviewedBy": "Ojas Babbar",
           "openItems": [
             "Screen-on and screen-off tests for the video are still recorded as 'pending'."
           ]
@@ -970,7 +970,7 @@
           "keyPointsAuthorship": "AI-drafted wording, verified by the reviewer against the videos",
           "reviewed": true,
           "reviewedOn": "2026-12-20",
-          "reviewedBy": "Ojas",
+          "reviewedBy": "Ojas Babbar",
           "openItems": []
         },
         {
@@ -1423,7 +1423,7 @@
           "keyPointsAuthorship": "AI-drafted wording, verified by the reviewer against the videos",
           "reviewed": true,
           "reviewedOn": "2026-12-20",
-          "reviewedBy": "Ojas",
+          "reviewedBy": "Ojas Babbar",
           "openItems": [
             "Screen-off test for the video is still recorded as 'pending'.",
             "Video views, length and chapter times were not independently confirmed; viewsCheckedOn is empty."
@@ -3130,7 +3130,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 4633,
                       "endSec": 4670,
-                      "label": "77:13-77:50"
+                      "label": "1:17:13-1:17:50"
                     }
                   },
                   {
@@ -3150,7 +3150,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 5094,
                       "endSec": 5140,
-                      "label": "84:54-85:40"
+                      "label": "1:24:54-1:25:40"
                     }
                   },
                   {
@@ -3170,7 +3170,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 5167,
                       "endSec": 5200,
-                      "label": "86:07-86:40"
+                      "label": "1:26:07-1:26:40"
                     }
                   },
                   {
@@ -3190,7 +3190,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 8650,
                       "endSec": 8675,
-                      "label": "144:10-144:35"
+                      "label": "2:24:10-2:24:35"
                     }
                   },
                   {
@@ -3210,7 +3210,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 9316,
                       "endSec": 9390,
-                      "label": "155:16-156:30"
+                      "label": "2:35:16-2:36:30"
                     }
                   },
                   {
@@ -3230,7 +3230,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 9427,
                       "endSec": 9462,
-                      "label": "157:07-157:42"
+                      "label": "2:37:07-2:37:42"
                     }
                   },
                   {
@@ -3566,7 +3566,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 10237,
                       "endSec": 10262,
-                      "label": "170:37-171:02"
+                      "label": "2:50:37-2:51:02"
                     }
                   },
                   {
@@ -3586,7 +3586,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 10429,
                       "endSec": 10450,
-                      "label": "173:49-174:10"
+                      "label": "2:53:49-2:54:10"
                     }
                   },
                   {
@@ -3606,7 +3606,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 10492,
                       "endSec": 10530,
-                      "label": "174:52-175:30"
+                      "label": "2:54:52-2:55:30"
                     }
                   },
                   {
@@ -3646,7 +3646,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 3623,
                       "endSec": 3640,
-                      "label": "60:23-60:40"
+                      "label": "1:00:23-1:00:40"
                     }
                   },
                   {
@@ -3666,7 +3666,7 @@
                       "videoId": "lfmg-EJ8gm4",
                       "startSec": 3601,
                       "endSec": 3645,
-                      "label": "60:01-60:45"
+                      "label": "1:00:01-1:00:45"
                     }
                   }
                 ]
@@ -3966,12 +3966,12 @@
                   "endSec": 1651
                 }
               ],
-              "whySelected": "One course that covers the request-response cycle, headers, methods and status codes with worked examples.",
+              "whySelected": "Introduces protocols, clients, servers and the request and response cycle.",
               "formatTests": {
                 "screenOn": "pending",
                 "screenOff": "pending"
               },
-              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along. Around 3:01:46 the video calls 403 'unauthorized': 403 means Forbidden, and 401 is Unauthorized.",
+              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along.",
               "sessionHint": "About 24 minutes.",
               "skippedRanges": []
             },
@@ -3989,7 +3989,7 @@
                 "Look at what your browser sent (the request) and what came back (the response).",
                 "Write down which machine was the client and which was the server in this exchange."
               ],
-              "caveats": "Written for Chrome or Edge. The practice API fakes changes, so nothing is really saved or deleted. Completion is self-reported.",
+              "caveats": "Written for Chrome or Edge. Completion is self-reported.",
               "quizPool": {
                 "scope": "variant",
                 "fallbackQuestions": [
@@ -4187,12 +4187,12 @@
                   "endSec": 8464
                 }
               ],
-              "whySelected": "One course that covers the request-response cycle, headers, methods and status codes with worked examples.",
+              "whySelected": "Explains what headers carry, including Content-Type and API keys.",
               "formatTests": {
                 "screenOn": "pending",
                 "screenOff": "pending"
               },
-              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along. Around 3:01:46 the video calls 403 'unauthorized': 403 means Forbidden, and 401 is Unauthorized.",
+              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along.",
               "sessionHint": "About 17 minutes.",
               "skippedRanges": []
             },
@@ -4210,7 +4210,7 @@
                 "Look at the Request Headers your browser sent.",
                 "In the Console, run: fetch('/posts/1', {headers: {'X-API-Key': 'demo-key'}}).then(r => console.log(r.status))  Then find X-API-Key in that request's headers. This practice API ignores the key."
               ],
-              "caveats": "Written for Chrome or Edge. The practice API fakes changes, so nothing is really saved or deleted. Completion is self-reported.",
+              "caveats": "Written for Chrome or Edge. Completion is self-reported.",
               "quizPool": {
                 "scope": "variant",
                 "fallbackQuestions": [
@@ -4415,12 +4415,12 @@
                   "endSec": 10572
                 }
               ],
-              "whySelected": "One course that covers the request-response cycle, headers, methods and status codes with worked examples.",
+              "whySelected": "Covers GET, how CRUD maps to HTTP methods, and POST.",
               "formatTests": {
                 "screenOn": "pending",
                 "screenOff": "pending"
               },
-              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along. Around 3:01:46 the video calls 403 'unauthorized': 403 means Forbidden, and 401 is Unauthorized.",
+              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along.",
               "sessionHint": "About 16 minutes.",
               "skippedRanges": []
             },
@@ -4643,7 +4643,7 @@
                   "endSec": 11076
                 }
               ],
-              "whySelected": "One course that covers the request-response cycle, headers, methods and status codes with worked examples.",
+              "whySelected": "Explains the groups of status codes and the most common ones.",
               "formatTests": {
                 "screenOn": "pending",
                 "screenOff": "pending"
@@ -4864,12 +4864,12 @@
                   "endSec": 11821
                 }
               ],
-              "whySelected": "One course that covers the request-response cycle, headers, methods and status codes with worked examples.",
+              "whySelected": "Shows how PUT, PATCH and DELETE change and remove data.",
               "formatTests": {
                 "screenOn": "pending",
                 "screenOff": "pending"
               },
-              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along. Around 3:01:46 the video calls 403 'unauthorized': 403 means Forbidden, and 401 is Unauthorized.",
+              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along.",
               "sessionHint": "About 13 minutes.",
               "skippedRanges": []
             },
@@ -5166,12 +5166,12 @@
                   "endSec": 2891
                 }
               ],
-              "whySelected": "Continues the same course as lesson 1, covering where a request goes (DNS and URLs) and what it carries (JSON).",
+              "whySelected": "Explains IP addresses, DNS and how domain names are looked up.",
               "formatTests": {
                 "screenOn": "pending",
                 "screenOff": "pending"
               },
-              "caveats": "Some points are simplified: devices do not each have their own public IP address (many share one), and DNS lookups go through resolvers and several name servers, not straight to ICANN. You do not need to install Caddy to follow the lesson.",
+              "caveats": "Some points are simplified: devices do not each have their own public IP address (many share one), and DNS lookups go through resolvers and several name servers, not straight to ICANN.",
               "sessionHint": "About 21 minutes.",
               "skippedRanges": []
             },
@@ -5420,12 +5420,12 @@
                   "endSec": 4581
                 }
               ],
-              "whySelected": "Continues the same course as lesson 1, covering where a request goes (DNS and URLs) and what it carries (JSON).",
+              "whySelected": "Takes a URL apart and explains ports, paths and query parameters.",
               "formatTests": {
                 "screenOn": "pending",
                 "screenOff": "pending"
               },
-              "caveats": "Some points are simplified: devices do not each have their own public IP address (many share one), and DNS lookups go through resolvers and several name servers, not straight to ICANN. You do not need to install Caddy to follow the lesson.",
+              "caveats": "You do not need to install Caddy to follow the lesson.",
               "sessionHint": "About 29 minutes.",
               "skippedRanges": []
             },
@@ -5443,7 +5443,7 @@
                 "Run: console.log(u.protocol, u.username, u.password, u.hostname, u.port, u.pathname, u.search, u.hash)",
                 "Run: console.log(new URL('https://example.com').port)  It is empty because the default port is used."
               ],
-              "caveats": "Written for Chrome or Edge. Step 2 needs an internet connection and uses Cloudflare's public DNS service. Completion is self-reported.",
+              "caveats": "Written for Chrome or Edge. Completion is self-reported.",
               "quizPool": {
                 "scope": "variant",
                 "fallbackQuestions": [
@@ -5675,12 +5675,12 @@
                   "endSec": 9669
                 }
               ],
-              "whySelected": "Continues the same course as lesson 1, covering where a request goes (DNS and URLs) and what it carries (JSON).",
+              "whySelected": "Explains JSON and how to convert it to and from text.",
               "formatTests": {
                 "screenOn": "pending",
                 "screenOff": "pending"
               },
-              "caveats": "Some points are simplified: devices do not each have their own public IP address (many share one), and DNS lookups go through resolvers and several name servers, not straight to ICANN. You do not need to install Caddy to follow the lesson.",
+              "caveats": null,
               "sessionHint": "About 21 minutes.",
               "skippedRanges": []
             },
@@ -5697,7 +5697,7 @@
                 "Run: const s = JSON.stringify({name: 'Iron Sword', damage: 5}); console.log(s, typeof s, JSON.parse(s).damage)",
                 "Run: JSON.parse('{name: 1}')  Read the error, then fix it with JSON.parse('{\"name\": 1}')."
               ],
-              "caveats": "Written for Chrome or Edge. Step 2 needs an internet connection and uses Cloudflare's public DNS service. Completion is self-reported.",
+              "caveats": "Written for Chrome or Edge. Completion is self-reported.",
               "quizPool": {
                 "scope": "variant",
                 "fallbackQuestions": [
