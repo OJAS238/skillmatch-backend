@@ -1,6 +1,6 @@
 {
   "catalogVersion": 1,
-  "updatedOn": "2026-12-28",
+  "updatedOn": "2026-12-29",
   "rules": {
     "onlyReviewedLessonsAreUsed": true,
     "durationMinIsRoundedUp": true,
@@ -2959,6 +2959,24 @@
                       "taskStep": 6,
                       "label": "Task step 6"
                     }
+                  },
+                  {
+                    "id": "frontend-3-1-task-q6",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Which line declares a variable named age and gives it the value 19?",
+                    "options": [
+                      "age let 19;",
+                      "let 19 = age;",
+                      "let age = 19;",
+                      "age == 19;"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "let declares the name and = assigns the value.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
                   }
                 ]
               }
@@ -3391,6 +3409,24 @@
                       "taskStep": 7,
                       "label": "Task step 7"
                     }
+                  },
+                  {
+                    "id": "frontend-3-2-task-q7",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What is the difference between = and ==?",
+                    "options": [
+                      "= assigns a value and == compares values",
+                      "= compares values and == assigns a value",
+                      "Both assign a value to a variable",
+                      "Both compare two values"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "A single = assigns, while == compares.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
                   }
                 ]
               }
@@ -3764,6 +3800,24 @@
                       "taskStep": 4,
                       "label": "Task step 4"
                     }
+                  },
+                  {
+                    "id": "frontend-3-3-task-q6",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "You call add(2, 3) on function add(x, y). What does y receive?",
+                    "options": [
+                      "2",
+                      "3",
+                      "5",
+                      "add"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Arguments match parameters by order, so y receives the second one.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
                   }
                 ]
               }
@@ -3780,6 +3834,2720 @@
       "title": "DOM Manipulation",
       "status": "planned",
       "lessons": []
+    },
+    {
+      "id": "backend-1",
+      "track": "backend",
+      "title": "How the Web Talks",
+      "status": "planned",
+      "description": "Clients, servers and HTTP: how a front end gets data from a back end.",
+      "lessons": [
+        {
+          "id": "backend-1-1",
+          "title": "Clients, Servers & HTTP",
+          "targetLevel": "beginner",
+          "goals": [
+            "Say what a protocol is",
+            "Explain request and response between a client and a server"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "A protocol is an agreed set of rules for communicating; HTTP is the protocol that tells computers how to read what they send each other on the web.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "HTTP works as request and response: the client sends a request, and the server processes it and sends a response back.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "Client and server are roles in a single request: a computer answering one request can be the client when it sends another.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "2JYT5f2isg4",
+                "title": "Full HTTP Networking Course – Fetch and REST APIs in JavaScript",
+                "channel": "freeCodeCamp.org",
+                "language": "English",
+                "durationSec": 18528,
+                "uploadedYear": 2023
+              },
+              "durationMin": 24,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-1-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What is a protocol, as the video describes it?",
+                    "options": [
+                      "A cable that joins two computers together",
+                      "A program that stores a website's images",
+                      "A set of rules both sides agree to follow",
+                      "A password shared between two computers"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "A protocol is an agreed set of rules, so both sides read messages the same way.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 393,
+                      "label": "6:33"
+                    }
+                  },
+                  {
+                    "id": "backend-1-1-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "In HTTP, what happens first?",
+                    "options": [
+                      "The client sends a request to the server",
+                      "The server sends a response to the client",
+                      "The server asks the client for its files",
+                      "The client and server both send at once"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The client asks first and the server answers.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 584,
+                      "label": "9:44"
+                    }
+                  },
+                  {
+                    "id": "backend-1-1-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "A backend server asks a second server for comments. What is the first server in that exchange?",
+                    "options": [
+                      "The server, because it lives in a data center",
+                      "The client, because it is sending the request",
+                      "Neither, because only phones can be clients",
+                      "The server, because it was a server before"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The role depends on who sends the request in that exchange.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 1038,
+                      "label": "17:18"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "Why HTTP: clients and servers",
+                  "startSec": 212,
+                  "endSec": 1651
+                }
+              ],
+              "whySelected": "One course that covers the request-response cycle, headers, methods and status codes with worked examples.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along. Around 3:01:46 the video calls 403 'unauthorized': 403 means Forbidden, and 401 is Unauthorized.",
+              "sessionHint": "About 24 minutes.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 10,
+              "title": "Watch a request and its response",
+              "steps": [
+                "In Chrome or Edge, open https://jsonplaceholder.typicode.com/posts/1 (a free practice API), then open DevTools (F12, or Cmd+Option+I on a Mac).",
+                "Click the Network tab, reload, and click the request named 1. Find the Request URL: it starts with https, the secure form of HTTP.",
+                "Look at what your browser sent (the request) and what came back (the response).",
+                "Write down which machine was the client and which was the server in this exchange."
+              ],
+              "caveats": "Written for Chrome or Edge. The practice API fakes changes, so nothing is really saved or deleted. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Which protocol did the request URL show?",
+                    "options": [
+                      "FTP",
+                      "HTTP, in its secure form",
+                      "SMTP",
+                      "No protocol"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "https is HTTP with security.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    },
+                    "id": "backend-1-1-task-q1"
+                  },
+                  {
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Which came first?",
+                    "options": [
+                      "The response",
+                      "The request",
+                      "Both together",
+                      "Neither"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The client asks, then the server answers.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    },
+                    "id": "backend-1-1-task-q2"
+                  },
+                  {
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "In this task, what was your browser?",
+                    "options": [
+                      "The server",
+                      "The client",
+                      "The protocol",
+                      "The header"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "It sent the request.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    },
+                    "id": "backend-1-1-task-q3"
+                  }
+                ]
+              },
+              "guideClips": []
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
+          "reviewed": false,
+          "openItems": [
+            "Reviewer to check key points and questions against the video.",
+            "Run the DevTools task once and confirm the status codes.",
+            "Screen-on and screen-off tests not done."
+          ]
+        },
+        {
+          "id": "backend-1-2",
+          "title": "HTTP Headers",
+          "targetLevel": "beginner",
+          "goals": [
+            "Describe what headers are for",
+            "Read Content-Type and send an API key header"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "Headers carry extra information about a request or a response, and both clients and servers send them.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "The Content-Type header says what kind of data is in the body, for example application/json.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "extra",
+              "text": "Headers are a common place to send proof of who you are, such as an API key.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "2JYT5f2isg4",
+                "title": "Full HTTP Networking Course – Fetch and REST APIs in JavaScript",
+                "channel": "freeCodeCamp.org",
+                "language": "English",
+                "durationSec": 18528,
+                "uploadedYear": 2023
+              },
+              "durationMin": 17,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-2-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What are HTTP headers mainly used for?",
+                    "options": [
+                      "Storing the images shown on a web page",
+                      "Keeping the server running between requests",
+                      "Choosing which computer is allowed to be a server",
+                      "Extra information about a request or response"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "Headers hold information about the message, sent in both directions.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 7499,
+                      "label": "2:04:59"
+                    }
+                  },
+                  {
+                    "id": "backend-1-2-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "What does the Content-Type header tell the receiver?",
+                    "options": [
+                      "What kind of data is in the body",
+                      "How long the request took to arrive",
+                      "Which user is sending the request",
+                      "Where the server has moved to"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "Content-Type names the format of the body, such as application/json.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 7715,
+                      "label": "2:08:35"
+                    }
+                  },
+                  {
+                    "id": "backend-1-2-video-q3",
+                    "keyPoint": 3,
+                    "tier": "extra",
+                    "question": "In the course, how does the Fantasy Quest server know who is making a request?",
+                    "options": [
+                      "From the length of the URL used",
+                      "From an API key sent in a header",
+                      "From the status code of the request",
+                      "From the order the requests arrive in"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The X-API-Key header identifies the user.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 8024,
+                      "label": "2:13:44"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "HTTP headers",
+                  "startSec": 7494,
+                  "endSec": 8464
+                }
+              ],
+              "whySelected": "One course that covers the request-response cycle, headers, methods and status codes with worked examples.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along. Around 3:01:46 the video calls 403 'unauthorized': 403 means Forbidden, and 401 is Unauthorized.",
+              "sessionHint": "About 17 minutes.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 10,
+              "title": "Read and send headers",
+              "steps": [
+                "In Chrome or Edge, open https://jsonplaceholder.typicode.com/posts/1 (a free practice API), then open DevTools (F12, or Cmd+Option+I on a Mac).",
+                "Click Network, reload, click the request named 1 and find Content-Type under Response Headers.",
+                "Look at the Request Headers your browser sent.",
+                "In the Console, run: fetch('/posts/1', {headers: {'X-API-Key': 'demo-key'}}).then(r => console.log(r.status))  Then find X-API-Key in that request's headers. This practice API ignores the key."
+              ],
+              "caveats": "Written for Chrome or Edge. The practice API fakes changes, so nothing is really saved or deleted. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-2-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Where do you see a request's headers in DevTools?",
+                    "options": [
+                      "Network tab, after selecting the request",
+                      "Elements tab, after selecting the page body",
+                      "Console tab, before sending any request",
+                      "Sources tab, after opening a script file"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "Select a request in the Network tab to see its headers.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "backend-1-2-task-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "The response header Content-Type starts with application/json. What is in the body?",
+                    "options": [
+                      "A picture in JPEG form",
+                      "Data written as JSON",
+                      "A styled web page",
+                      "A compressed video"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "application/json means the body is JSON.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Where did you put the API key?",
+                    "options": [
+                      "In the URL path",
+                      "In a request header",
+                      "In the status code",
+                      "In the response body"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "It was sent as the X-API-Key header.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    },
+                    "id": "backend-1-2-task-q3"
+                  }
+                ]
+              },
+              "guideClips": [
+                {
+                  "forSteps": "1-3",
+                  "videoId": "2JYT5f2isg4",
+                  "startSec": 7780,
+                  "endSec": 7851
+                }
+              ]
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
+          "reviewed": false,
+          "openItems": [
+            "Reviewer to check key points and questions against the video.",
+            "Run the DevTools task once and confirm the status codes.",
+            "Screen-on and screen-off tests not done."
+          ]
+        },
+        {
+          "id": "backend-1-3",
+          "title": "GET, CRUD & POST",
+          "targetLevel": "beginner",
+          "goals": [
+            "Use GET to read and POST to create",
+            "Match CRUD actions to HTTP methods"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "A GET request asks for a copy of a resource and is not meant to change anything on the server.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "By convention, create, read, update and delete map to the POST, GET, PUT and DELETE methods.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "A POST request usually creates something new and carries the data in its body.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "2JYT5f2isg4",
+                "title": "Full HTTP Networking Course – Fetch and REST APIs in JavaScript",
+                "channel": "freeCodeCamp.org",
+                "language": "English",
+                "durationSec": 18528,
+                "uploadedYear": 2023
+              },
+              "durationMin": 16,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-3-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Why is a GET request considered safe?",
+                    "options": [
+                      "It always encrypts the data it sends",
+                      "It can never return an error code",
+                      "It only reads and should not change server data",
+                      "It deletes old data before reading"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "GET asks for a copy of information without changing it.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 9759,
+                      "label": "2:42:39"
+                    }
+                  },
+                  {
+                    "id": "backend-1-3-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "How are HTTP methods matched to create, read, update and delete?",
+                    "options": [
+                      "Automatically by the internet itself",
+                      "By a rule that servers cannot break",
+                      "By the browser rewriting each method",
+                      "By convention that developers follow"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "The mapping is a convention; a server could be built differently.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 10171,
+                      "label": "2:49:31"
+                    }
+                  },
+                  {
+                    "id": "backend-1-3-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "You want to create a new user on a server. Which method do you normally use?",
+                    "options": [
+                      "GET",
+                      "POST",
+                      "DELETE",
+                      "PATCH"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "POST sends data in the body to create something new.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 10261,
+                      "label": "2:51:01"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "GET, CRUD and POST",
+                  "startSec": 9669,
+                  "endSec": 10572
+                }
+              ],
+              "whySelected": "One course that covers the request-response cycle, headers, methods and status codes with worked examples.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along. Around 3:01:46 the video calls 403 'unauthorized': 403 means Forbidden, and 401 is Unauthorized.",
+              "sessionHint": "About 16 minutes.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 10,
+              "title": "Read and create with GET and POST",
+              "steps": [
+                "In Chrome or Edge, open https://jsonplaceholder.typicode.com/posts/1 (a free practice API), then open DevTools (F12, or Cmd+Option+I on a Mac).",
+                "In the Network tab, reload and check that the Request Method is GET.",
+                "In the Console, run: fetch('/posts', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({title: 'hello', userId: 1})}).then(r => console.log(r.status))  The practice API only pretends to save it.",
+                "Write which method you would use to create, read, update and delete."
+              ],
+              "caveats": "Written for Chrome or Edge. The practice API fakes changes, so nothing is really saved or deleted. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-3-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "You open /posts/1 in the address bar. Which method does the browser use?",
+                    "options": [
+                      "POST",
+                      "PUT",
+                      "GET",
+                      "DELETE"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Loading an address is a GET request.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "backend-1-3-task-q2",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What did your POST request carry that the first GET did not?",
+                    "options": [
+                      "A body with the new post's data",
+                      "A status code chosen by you",
+                      "An address for the server",
+                      "A method name in the request"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "POST sends the new data in its body.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Which method matches \"read\" in CRUD?",
+                    "options": [
+                      "POST",
+                      "GET",
+                      "PUT",
+                      "DELETE"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "GET reads.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    },
+                    "id": "backend-1-3-task-q3"
+                  }
+                ]
+              },
+              "guideClips": [
+                {
+                  "forSteps": "3",
+                  "videoId": "2JYT5f2isg4",
+                  "startSec": 10261,
+                  "endSec": 10370
+                }
+              ]
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
+          "reviewed": false,
+          "openItems": [
+            "Reviewer to check key points and questions against the video.",
+            "Run the DevTools task once and confirm the status codes.",
+            "Screen-on and screen-off tests not done."
+          ]
+        },
+        {
+          "id": "backend-1-4",
+          "title": "Status Codes",
+          "targetLevel": "beginner",
+          "goals": [
+            "Read common status codes",
+            "Tell client errors from server errors"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "Status codes in the 200s mean success, the 400s mean a client error and the 500s mean a server error.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "200 means OK, 201 means something was created and 404 means the resource was not found.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "tier": "core",
+              "text": "Every HTTP response has a status code, while a fetch error means something went wrong, such as the request never getting through.",
+              "id": 3,
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "2JYT5f2isg4",
+                "title": "Full HTTP Networking Course – Fetch and REST APIs in JavaScript",
+                "channel": "freeCodeCamp.org",
+                "language": "English",
+                "durationSec": 18528,
+                "uploadedYear": 2023
+              },
+              "durationMin": 9,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-4-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Which group of status codes means something went wrong on the server?",
+                    "options": [
+                      "200s",
+                      "500s",
+                      "300s",
+                      "400s"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "500-level codes are server errors.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 10747,
+                      "label": "2:59:07"
+                    }
+                  },
+                  {
+                    "id": "backend-1-4-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Which status code is often returned after a POST creates something?",
+                    "options": [
+                      "200",
+                      "301",
+                      "201",
+                      "404"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "201 means Created.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 10824,
+                      "label": "3:00:24"
+                    }
+                  },
+                  {
+                    "id": "backend-1-4-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Which of these comes with every HTTP response?",
+                    "options": [
+                      "A fetch error",
+                      "A status code",
+                      "An API key",
+                      "A query parameter"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Every response carries a status code.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 10726,
+                      "label": "2:58:46"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "Status codes",
+                  "startSec": 10572,
+                  "endSec": 11076
+                }
+              ],
+              "whySelected": "One course that covers the request-response cycle, headers, methods and status codes with worked examples.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along. Around 3:01:46 the video calls 403 'unauthorized': 403 means Forbidden, and 401 is Unauthorized.",
+              "sessionHint": "About 9 minutes.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 10,
+              "title": "Make the server answer with different codes",
+              "steps": [
+                "In Chrome or Edge, open https://jsonplaceholder.typicode.com/posts/1 (a free practice API), then open DevTools (F12, or Cmd+Option+I on a Mac).",
+                "In the Console, run: fetch('/posts/1').then(r => console.log(r.status))  You should see 200.",
+                "Run: fetch('/posts', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({title: 'hello', userId: 1})}).then(r => console.log(r.status))  You should see 201.",
+                "Run: fetch('/posts/999999').then(r => console.log(r.status))  Note which group the code is in."
+              ],
+              "caveats": "Written for Chrome or Edge. The practice API fakes changes, so nothing is really saved or deleted. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-4-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "You ask for a post that does not exist and get a 400-level code. What kind of problem is it?",
+                    "options": [
+                      "A server error: the server has crashed",
+                      "A success: the post was found",
+                      "A client error: the request asked for something wrong",
+                      "A redirect: the post has moved"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "400-level codes are client errors.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "backend-1-4-task-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "What status did the server return for your POST?",
+                    "options": [
+                      "404, because the post was new",
+                      "500, because data was sent",
+                      "301, because the post moved",
+                      "201, because something was created"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "201 means Created.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "id": "backend-1-4-task-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "Your request for post 999999 reached the server. What came back?",
+                    "options": [
+                      "No response at all",
+                      "A response with a status code",
+                      "Only a browser pop-up",
+                      "A new post"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The server answers with a status code.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  }
+                ]
+              },
+              "guideClips": []
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
+          "reviewed": false,
+          "openItems": [
+            "Reviewer to check key points and questions against the video.",
+            "Run the DevTools task once and confirm the status codes.",
+            "Screen-on and screen-off tests not done."
+          ]
+        },
+        {
+          "id": "backend-1-5",
+          "title": "PUT, PATCH & DELETE",
+          "targetLevel": "beginner",
+          "goals": [
+            "Update with PUT and PATCH",
+            "Delete a resource by its URL"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "PUT updates a resource and is meant to be idempotent: sending the same request again should not create more resources.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "extra",
+              "text": "PUT is meant to replace a whole resource, while PATCH is meant to change only part of it.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "A DELETE request removes the resource named in the URL and usually has no body.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "2JYT5f2isg4",
+                "title": "Full HTTP Networking Course – Fetch and REST APIs in JavaScript",
+                "channel": "freeCodeCamp.org",
+                "language": "English",
+                "durationSec": 18528,
+                "uploadedYear": 2023
+              },
+              "durationMin": 13,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-5-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "You send the same PUT request twice. What is meant to happen?",
+                    "options": [
+                      "No extra resource is created the second time",
+                      "A second copy of the resource is created",
+                      "The resource is deleted by the second one",
+                      "The server must answer with a 500 error"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "PUT is meant to be idempotent.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 11116,
+                      "label": "3:05:16"
+                    }
+                  },
+                  {
+                    "id": "backend-1-5-video-q2",
+                    "keyPoint": 2,
+                    "tier": "extra",
+                    "question": "Which method is intended for changing only one field of a resource?",
+                    "options": [
+                      "PUT",
+                      "GET",
+                      "PATCH",
+                      "DELETE"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "PATCH is for partial changes; PUT is for the whole resource.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 11525,
+                      "label": "3:12:05"
+                    }
+                  },
+                  {
+                    "id": "backend-1-5-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "How does a server usually know what a DELETE request should remove?",
+                    "options": [
+                      "From a long body listing every field",
+                      "From the Content-Type header value",
+                      "From the status code the client sends",
+                      "From the resource ID in the URL"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "The URL names the resource, so a body is usually not needed.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 11640,
+                      "label": "3:14:00"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "PUT, PATCH and DELETE",
+                  "startSec": 11076,
+                  "endSec": 11821
+                }
+              ],
+              "whySelected": "One course that covers the request-response cycle, headers, methods and status codes with worked examples.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "Examples use JavaScript fetch and a course platform; you do not need to code along. Around 3:01:46 the video calls 403 'unauthorized': 403 means Forbidden, and 401 is Unauthorized.",
+              "sessionHint": "About 13 minutes.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 10,
+              "title": "Update and delete a post",
+              "steps": [
+                "In Chrome or Edge, open https://jsonplaceholder.typicode.com/posts/1 (a free practice API), then open DevTools (F12, or Cmd+Option+I on a Mac).",
+                "In the Console, run this twice: fetch('/posts/1', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id: 1, title: 'changed', body: 'new text', userId: 1})}).then(r => r.json()).then(console.log)",
+                "Run: fetch('/posts/1', {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({title: 'only the title'})}).then(r => r.json()).then(console.log)",
+                "Run: fetch('/posts/1', {method: 'DELETE'}).then(r => console.log(r.status))  The practice API only pretends to delete."
+              ],
+              "caveats": "Written for Chrome or Edge. The practice API fakes changes, so nothing is really saved or deleted. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-5-task-q1",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What told the server which post to delete?",
+                    "options": [
+                      "A body with the post's full text",
+                      "The ID in the URL, /posts/1",
+                      "The Content-Type header",
+                      "The status code 200"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The resource is named in the URL.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What did the second identical PUT give back?",
+                    "options": [
+                      "The same post again",
+                      "A second new post",
+                      "An empty list",
+                      "A new ID each time"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "PUT updates the same resource.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    },
+                    "id": "backend-1-5-task-q2"
+                  },
+                  {
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "What did you send with PATCH?",
+                    "options": [
+                      "Every field",
+                      "Only the title",
+                      "No body",
+                      "Only the ID"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "PATCH changes part of a resource.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    },
+                    "id": "backend-1-5-task-q3"
+                  }
+                ]
+              },
+              "guideClips": []
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
+          "reviewed": false,
+          "openItems": [
+            "Reviewer to check key points and questions against the video.",
+            "Run the DevTools task once and confirm the status codes.",
+            "Screen-on and screen-off tests not done."
+          ]
+        },
+        {
+          "id": "backend-1-6",
+          "title": "DNS & Domain Names",
+          "targetLevel": "beginner",
+          "goals": [
+            "Explain what an IP address is",
+            "Explain how DNS turns a name into an address"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "An IP address is a numeric address that identifies a machine on the internet so messages can be sent to it.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "extra",
+              "text": "IPv4 addresses are four numbers from 0 to 255 separated by dots; the newer IPv6 allows far more addresses and uses colons.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "DNS, the Domain Name System, turns a human-readable domain name into an IP address.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "A request to a domain name takes two steps: first look up its IP address, then send the request to that address.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 5,
+              "tier": "core",
+              "text": "The domain name is only one part of a URL, and it is the part used to look up the IP address.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 6,
+              "tier": "extra",
+              "text": "A subdomain such as api in api.boot.dev sits in front of a domain name and can point to a separate service.",
+              "coveredBy": [
+                "video"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "2JYT5f2isg4",
+                "title": "Full HTTP Networking Course – Fetch and REST APIs in JavaScript",
+                "channel": "freeCodeCamp.org",
+                "language": "English",
+                "durationSec": 18528,
+                "uploadedYear": 2023
+              },
+              "durationMin": 21,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-6-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What is an IP address used for?",
+                    "options": [
+                      "Storing the text shown on a web page",
+                      "Identifying a machine so it can be reached",
+                      "Encrypting a password before sending it",
+                      "Naming the file a server should return"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "An IP address identifies a machine on the internet.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 1698,
+                      "label": "28:18"
+                    }
+                  },
+                  {
+                    "id": "backend-1-6-video-q2",
+                    "keyPoint": 2,
+                    "tier": "extra",
+                    "question": "Why was IPv6 introduced?",
+                    "options": [
+                      "IPv4 cannot carry web pages",
+                      "IPv6 addresses are easier to remember",
+                      "IPv4 addresses are running short",
+                      "IPv4 works only on mobile phones"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "IPv6 offers far more addresses than IPv4.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 1848,
+                      "label": "30:48"
+                    }
+                  },
+                  {
+                    "id": "backend-1-6-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What does DNS do?",
+                    "options": [
+                      "Converts domain names into IP addresses",
+                      "Converts JSON text into JavaScript objects",
+                      "Picks the port that a server listens on",
+                      "Checks the password in a URL"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "DNS maps readable names to IP addresses.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 1929,
+                      "label": "32:09"
+                    }
+                  },
+                  {
+                    "id": "backend-1-6-video-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "What happens first when you request a page by its domain name?",
+                    "options": [
+                      "The page is downloaded from the server",
+                      "The request body is turned into JSON",
+                      "The server picks a new domain name",
+                      "The domain is resolved to an IP address"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "The IP address is needed before the request can be sent.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 2022,
+                      "label": "33:42"
+                    }
+                  },
+                  {
+                    "id": "backend-1-6-video-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "In https://en.wikipedia.org/wiki/Miniature_pig, which part is looked up in DNS?",
+                    "options": [
+                      "https",
+                      "/wiki/Miniature_pig",
+                      "en.wikipedia.org",
+                      "Miniature_pig"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Only the domain name is looked up.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 2058,
+                      "label": "34:18"
+                    }
+                  },
+                  {
+                    "id": "backend-1-6-video-q6",
+                    "keyPoint": 6,
+                    "tier": "extra",
+                    "question": "What is api in api.boot.dev?",
+                    "options": [
+                      "A port",
+                      "A subdomain",
+                      "A protocol",
+                      "A query parameter"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "It is a subdomain of boot.dev.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 2739,
+                      "label": "45:39"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "DNS and domain names",
+                  "startSec": 1651,
+                  "endSec": 2891
+                }
+              ],
+              "whySelected": "Continues the same course as lesson 1, covering where a request goes (DNS and URLs) and what it carries (JSON).",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "Some points are simplified: devices do not each have their own public IP address (many share one), and DNS lookups go through resolvers and several name servers, not straight to ICANN. You do not need to install Caddy to follow the lesson.",
+              "sessionHint": "About 21 minutes.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 10,
+              "title": "Look up a domain",
+              "steps": [
+                "In Chrome or Edge, open https://example.com, then DevTools, then the Console tab.",
+                "Run: fetch('https://cloudflare-dns.com/dns-query?name=example.com&type=A', {headers: {accept: 'application/dns-json'}}).then(r => r.json()).then(d => console.log(d.Answer))  The 'data' values are IP addresses.",
+                "Run: console.log(new URL('https://api.example.com/docs').hostname)  This is the part that gets looked up."
+              ],
+              "caveats": "Written for Chrome or Edge. Step 2 needs an internet connection and uses Cloudflare's public DNS service. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-6-task-q1",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What did the DNS lookup give you for example.com?",
+                    "options": [
+                      "Its IP address records",
+                      "Its page text",
+                      "Its saved passwords",
+                      "Its open ports"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "A lookup of type A returns IP addresses for the name.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "backend-1-6-task-q2",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "Which property of a URL object gave the part you would look up in DNS?",
+                    "options": [
+                      "pathname",
+                      "search",
+                      "hostname",
+                      "hash"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "hostname is the domain name.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What kind of values were in the data fields?",
+                    "options": [
+                      "IP addresses",
+                      "File names",
+                      "Passwords",
+                      "Status codes"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "An A record holds an IP address.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    },
+                    "id": "backend-1-6-task-q3"
+                  }
+                ]
+              },
+              "guideClips": [
+                {
+                  "forSteps": "2",
+                  "videoId": "2JYT5f2isg4",
+                  "startSec": 2092,
+                  "endSec": 2241
+                }
+              ]
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
+          "reviewed": false,
+          "openItems": [
+            "Reviewer to check key points and questions against the video.",
+            "Run the console task once and confirm each step.",
+            "Screen-on and screen-off tests not done."
+          ]
+        },
+        {
+          "id": "backend-1-7",
+          "title": "URLs & Ports",
+          "targetLevel": "beginner",
+          "goals": [
+            "Name the parts of a URL",
+            "Know the default ports"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "extra",
+              "text": "Every URL is a URI, but not every URI is a URL.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "A URL can have a protocol, username, password, domain, port, path, query and fragment, and many of these are optional.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "If a URL has no port, the default for its protocol is used: 80 for HTTP and 443 for HTTPS.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "The path usually picks which page or resource you want; query parameters, after a question mark, usually adjust the request.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "2JYT5f2isg4",
+                "title": "Full HTTP Networking Course – Fetch and REST APIs in JavaScript",
+                "channel": "freeCodeCamp.org",
+                "language": "English",
+                "durationSec": 18528,
+                "uploadedYear": 2023
+              },
+              "durationMin": 29,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-7-video-q1",
+                    "keyPoint": 1,
+                    "tier": "extra",
+                    "question": "Which statement about URIs and URLs is true?",
+                    "options": [
+                      "All URIs are URLs",
+                      "URIs and URLs never overlap",
+                      "A URL cannot be a URI",
+                      "All URLs are URIs"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "URLs are one kind of URI.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 2907,
+                      "label": "48:27"
+                    }
+                  },
+                  {
+                    "id": "backend-1-7-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Which of these parts can be left out of an HTTP URL?",
+                    "options": [
+                      "The query parameters",
+                      "The protocol",
+                      "The domain name",
+                      "Both protocol and domain"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "Queries are optional; the protocol and domain are needed.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 3563,
+                      "label": "59:23"
+                    }
+                  },
+                  {
+                    "id": "backend-1-7-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "A URL starts with https and names no port. Which port is used?",
+                    "options": [
+                      "80",
+                      "443",
+                      "5432",
+                      "8080"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "443 is the default for HTTPS.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 3940,
+                      "label": "1:05:40"
+                    }
+                  },
+                  {
+                    "id": "backend-1-7-video-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "In google.com/search?q=hello, what is q=hello?",
+                    "options": [
+                      "A path",
+                      "A subdomain",
+                      "A query parameter",
+                      "A fragment"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Query parameters follow the question mark.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 4337,
+                      "label": "1:12:17"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "URIs, URLs and ports",
+                  "startSec": 2891,
+                  "endSec": 4581
+                }
+              ],
+              "whySelected": "Continues the same course as lesson 1, covering where a request goes (DNS and URLs) and what it carries (JSON).",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "Some points are simplified: devices do not each have their own public IP address (many share one), and DNS lookups go through resolvers and several name servers, not straight to ICANN. You do not need to install Caddy to follow the lesson.",
+              "sessionHint": "About 29 minutes.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 10,
+              "title": "Take apart a URL",
+              "steps": [
+                "In Chrome or Edge, open https://example.com, then DevTools, then the Console tab.",
+                "Run: const u = new URL('https://user:pass@api.example.com:8080/docs?page=2#intro')",
+                "Run: console.log(u.protocol, u.username, u.password, u.hostname, u.port, u.pathname, u.search, u.hash)",
+                "Run: console.log(new URL('https://example.com').port)  It is empty because the default port is used."
+              ],
+              "caveats": "Written for Chrome or Edge. Step 2 needs an internet connection and uses Cloudflare's public DNS service. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-7-task-q1",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "The URL in the task had a part after #. What is it called?",
+                    "options": [
+                      "The port",
+                      "The fragment",
+                      "The query",
+                      "The protocol"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The part after # is the fragment, or hash.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "id": "backend-1-7-task-q2",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "For https://example.com, what did the port property show?",
+                    "options": [
+                      "80, because every URL uses port 80",
+                      "An error, because a port is required",
+                      "The IP address of the server",
+                      "An empty string, so the default 443 is used"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "The default port is implied, so it is left empty.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "backend-1-7-task-q3",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "In /docs?page=2, which part is the path?",
+                    "options": [
+                      "/docs",
+                      "page=2",
+                      "?page",
+                      "2"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The path comes before the question mark.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  }
+                ]
+              },
+              "guideClips": [
+                {
+                  "forSteps": "2-3",
+                  "videoId": "2JYT5f2isg4",
+                  "startSec": 2994,
+                  "endSec": 3401
+                }
+              ]
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
+          "reviewed": false,
+          "openItems": [
+            "Reviewer to check key points and questions against the video.",
+            "Run the console task once and confirm each step.",
+            "Screen-on and screen-off tests not done."
+          ]
+        },
+        {
+          "id": "backend-1-8",
+          "title": "JSON",
+          "targetLevel": "beginner",
+          "goals": [
+            "Read JSON",
+            "Convert with JSON.stringify and JSON.parse"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "JSON is a plain-text format for structured data, built from objects with key-value pairs and arrays, and used by many languages.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "JSON.stringify turns a JavaScript object into a JSON string before it is sent as a request body.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "JSON.parse turns a JSON string back into an object, and throws an error if the string is not valid JSON.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "extra",
+              "text": "XML does a similar job to JSON but is more verbose.",
+              "coveredBy": [
+                "video"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "2JYT5f2isg4",
+                "title": "Full HTTP Networking Course – Fetch and REST APIs in JavaScript",
+                "channel": "freeCodeCamp.org",
+                "language": "English",
+                "durationSec": 18528,
+                "uploadedYear": 2023
+              },
+              "durationMin": 21,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-8-video-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Which statement about JSON is true?",
+                    "options": [
+                      "It is a text format many languages can use",
+                      "It is a programming language for databases",
+                      "It works only inside web browsers",
+                      "It is a plugin that JavaScript needs"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "JSON is plain structured text used across languages.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 8829,
+                      "label": "2:27:09"
+                    }
+                  },
+                  {
+                    "id": "backend-1-8-video-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Before sending a JavaScript object in a request body, what do you call on it?",
+                    "options": [
+                      "JSON.parse",
+                      "response.json",
+                      "new URL",
+                      "JSON.stringify"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "stringify produces the string that is sent.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 8993,
+                      "label": "2:29:53"
+                    }
+                  },
+                  {
+                    "id": "backend-1-8-video-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What happens when JSON.parse receives a string that is not valid JSON?",
+                    "options": [
+                      "It returns an empty object",
+                      "It throws an error",
+                      "It repairs the string itself",
+                      "It returns the string unchanged"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Invalid input makes JSON.parse throw.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 9285,
+                      "label": "2:34:45"
+                    }
+                  },
+                  {
+                    "id": "backend-1-8-video-q4",
+                    "keyPoint": 4,
+                    "tier": "extra",
+                    "question": "Compared with JSON, XML is usually what?",
+                    "options": [
+                      "Less verbose",
+                      "Unable to hold data",
+                      "More verbose",
+                      "Usable only in browsers"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "XML repeats field names in opening and closing tags.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 9554,
+                      "label": "2:39:14"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "JSON",
+                  "startSec": 8464,
+                  "endSec": 9669
+                }
+              ],
+              "whySelected": "Continues the same course as lesson 1, covering where a request goes (DNS and URLs) and what it carries (JSON).",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "Some points are simplified: devices do not each have their own public IP address (many share one), and DNS lookups go through resolvers and several name servers, not straight to ICANN. You do not need to install Caddy to follow the lesson.",
+              "sessionHint": "About 21 minutes.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 10,
+              "title": "Convert JSON both ways",
+              "steps": [
+                "In Chrome or Edge, open any page, then DevTools, then the Console tab.",
+                "Run: const s = JSON.stringify({name: 'Iron Sword', damage: 5}); console.log(s, typeof s, JSON.parse(s).damage)",
+                "Run: JSON.parse('{name: 1}')  Read the error, then fix it with JSON.parse('{\"name\": 1}')."
+              ],
+              "caveats": "Written for Chrome or Edge. Step 2 needs an internet connection and uses Cloudflare's public DNS service. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-1-8-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What did typeof show for the result of JSON.stringify?",
+                    "options": [
+                      "object",
+                      "array",
+                      "string",
+                      "json"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "JSON is text, so the result is a string.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "backend-1-8-task-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "Which call turned your object into text?",
+                    "options": [
+                      "JSON.parse",
+                      "JSON.stringify",
+                      "new URL",
+                      "fetch"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "stringify converts an object to JSON text.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "backend-1-8-task-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "What did JSON.parse do with the string {name: 1}?",
+                    "options": [
+                      "It returned an object",
+                      "It added the missing quotes",
+                      "It returned undefined",
+                      "It threw a SyntaxError"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "Keys in JSON need double quotes, so parsing fails.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  }
+                ]
+              },
+              "guideClips": [
+                {
+                  "forSteps": "2",
+                  "videoId": "2JYT5f2isg4",
+                  "startSec": 8993,
+                  "endSec": 9158
+                },
+                {
+                  "forSteps": "3",
+                  "videoId": "2JYT5f2isg4",
+                  "startSec": 9158,
+                  "endSec": 9425
+                }
+              ]
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
+          "reviewed": false,
+          "openItems": [
+            "Reviewer to check key points and questions against the video.",
+            "Run the console task once and confirm each step.",
+            "Screen-on and screen-off tests not done."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backend-2",
+      "track": "backend",
+      "title": "APIs and Secure Connections",
+      "status": "planned",
+      "description": "REST paths, query parameters and HTTPS.",
+      "lessons": [
+        {
+          "id": "backend-2-1",
+          "title": "URL Paths & Query Parameters",
+          "targetLevel": "beginner",
+          "goals": [
+            "Read a REST API path and tell which resource it names",
+            "Use query parameters to sort and limit results",
+            "Know why API documentation matters"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "On a traditional file server the URL path often matches a file path, but a web API can use paths however its developers design them.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "extra",
+              "text": "An API path often includes a version such as v1, so big changes can be released as v2 without breaking existing users.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "In a RESTful API the path names the resource being worked with, and the HTTP method says what to do with it.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "REST is a common set of conventions for building APIs, not a requirement.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 5,
+              "tier": "core",
+              "text": "REST is stateless: the server does not remember past requests, so the client states what it wants each time.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 6,
+              "tier": "core",
+              "text": "Query parameters come after a question mark as key=value pairs, and are often used to change how data is returned, such as sorting.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 7,
+              "tier": "core",
+              "text": "Multiple query parameters are separated by ampersands, as in ?sort=quality&limit=3.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 8,
+              "tier": "core",
+              "text": "A client can only use the paths, methods and parameters a server supports, and the API documentation lists them.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "2JYT5f2isg4",
+                "title": "Full HTTP Networking Course – Fetch and REST APIs in JavaScript",
+                "channel": "freeCodeCamp.org",
+                "language": "English",
+                "durationSec": 18528,
+                "uploadedYear": 2023
+              },
+              "durationMin": 20,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-2-1-web-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "How may a web API treat the path in a URL?",
+                    "options": [
+                      "Only as a file on the server disk",
+                      "Only as the name of a database",
+                      "However its developers design it",
+                      "As a part the server must ignore"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "APIs define their own meaning for paths.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 11867,
+                      "label": "3:17:47"
+                    }
+                  },
+                  {
+                    "id": "backend-2-1-web-q2",
+                    "keyPoint": 2,
+                    "tier": "extra",
+                    "question": "Why do API paths often contain v1 or v2?",
+                    "options": [
+                      "To change the API without breaking users",
+                      "To show how fast the server replies",
+                      "To count the requests a client made",
+                      "To pick which port the server uses"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "A new version can live beside the old one.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 11924,
+                      "label": "3:18:44"
+                    }
+                  },
+                  {
+                    "id": "backend-2-1-web-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "In a RESTful API, what does the path usually name?",
+                    "options": [
+                      "The language the server is written in",
+                      "The resource being worked with",
+                      "The password of the client",
+                      "The status code to return"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Paths designate resources; methods say what to do.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 12294,
+                      "label": "3:24:54"
+                    }
+                  },
+                  {
+                    "id": "backend-2-1-web-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "Must every backend server follow REST?",
+                    "options": [
+                      "Yes, or all requests will fail",
+                      "Yes, or the server is insecure",
+                      "No, REST is generally a bad idea",
+                      "No, it is a common convention"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "REST is one option, popular but not required.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 12358,
+                      "label": "3:25:58"
+                    }
+                  },
+                  {
+                    "id": "backend-2-1-web-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "A stateless server sent you users 1 to 10. How do you get the next 10?",
+                    "options": [
+                      "Ask for them explicitly in a new request",
+                      "Send the same request and the server moves on",
+                      "Wait, and the server sends them later",
+                      "Restart the client so the server forgets"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The server keeps no memory of earlier requests.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 12245,
+                      "label": "3:24:05"
+                    }
+                  },
+                  {
+                    "id": "backend-2-1-web-q6",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "Where do query parameters appear in a URL?",
+                    "options": [
+                      "Before the protocol",
+                      "Between the protocol and domain",
+                      "After the question mark",
+                      "Inside the domain name"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "They follow the ? as key=value pairs.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 12445,
+                      "label": "3:27:25"
+                    }
+                  },
+                  {
+                    "id": "backend-2-1-web-q7",
+                    "keyPoint": 7,
+                    "tier": "core",
+                    "question": "Which symbol separates two query parameters?",
+                    "options": [
+                      "?",
+                      "&",
+                      "/",
+                      "#"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "? starts the query and & separates the pairs.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 12786,
+                      "label": "3:33:06"
+                    }
+                  },
+                  {
+                    "id": "backend-2-1-web-q8",
+                    "keyPoint": 8,
+                    "tier": "core",
+                    "question": "How do you find which query parameters a server supports?",
+                    "options": [
+                      "Try random values until one works",
+                      "Read the server private keys",
+                      "Guess from the domain name",
+                      "Read its API documentation"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "The documentation lists what the server supports.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 12637,
+                      "label": "3:30:37"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "URL paths and query parameters",
+                  "startSec": 11821,
+                  "endSec": 12993
+                }
+              ],
+              "whySelected": "Shows how paths and query parameters are used against a live API.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "Calls the last part of a path the resource; in paths such as /users/1 the last part is an ID. The limit and sort parameter names belong to the course server, and other APIs use different names.",
+              "sessionHint": "About 20 minutes.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 15,
+              "title": "Explore paths and query parameters",
+              "steps": [
+                "In your browser, open https://jsonplaceholder.typicode.com/users (a free practice API).",
+                "Open https://jsonplaceholder.typicode.com/users/1/posts and see that every item has userId 1.",
+                "Open https://jsonplaceholder.typicode.com/posts?userId=1 and compare it with the previous page.",
+                "Open https://jsonplaceholder.typicode.com/posts?userId=1&_limit=3 and count the items.",
+                "Change the URL so it returns five posts of user 2.",
+                "Open https://jsonplaceholder.typicode.com/posts?colour=red and check whether this made-up parameter changed anything."
+              ],
+              "caveats": "The practice API's parameter names (such as _limit) are its own. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-2-1-task-q1",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "In /users/1/posts, what are you asking about?",
+                    "options": [
+                      "The users of post 1",
+                      "The posts of user 1",
+                      "One new user named posts",
+                      "The first page of the site"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "The path walks from a resource to the items inside it.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "backend-2-1-task-q2",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "What did ?userId=1 do to the list of posts?",
+                    "options": [
+                      "Returned only posts of user 1",
+                      "Deleted posts of user 1",
+                      "Returned one post only",
+                      "Changed the owner of posts"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The query parameter filtered the results.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "id": "backend-2-1-task-q3",
+                    "keyPoint": 7,
+                    "tier": "core",
+                    "question": "Which URL asks for user 1 posts, three at most?",
+                    "options": [
+                      "/posts?userId=1?_limit=3",
+                      "/posts/userId=1/_limit=3",
+                      "/posts?userId=1&_limit=3",
+                      "/posts&userId=1&_limit=3"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Start with ? and join further pairs with &.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "backend-2-1-task-q4",
+                    "keyPoint": 8,
+                    "tier": "core",
+                    "question": "You add a parameter the server does not support. What should you check?",
+                    "options": [
+                      "Your screen size",
+                      "The server password",
+                      "The DNS records",
+                      "The API documentation"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "Only documented parameters can be relied on.",
+                    "evidence": {
+                      "taskStep": 6,
+                      "label": "Task step 6"
+                    }
+                  }
+                ]
+              },
+              "guideClips": [
+                {
+                  "forSteps": "2",
+                  "videoId": "2JYT5f2isg4",
+                  "startSec": 11867,
+                  "endSec": 12044
+                },
+                {
+                  "forSteps": "3-5",
+                  "videoId": "2JYT5f2isg4",
+                  "startSec": 12766,
+                  "endSec": 12985
+                }
+              ]
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
+          "reviewed": false,
+          "openItems": [
+            "Reviewer to check key points and questions against the video.",
+            "Run the task once and confirm each step.",
+            "Screen-on and screen-off tests not done."
+          ]
+        },
+        {
+          "id": "backend-2-2",
+          "title": "HTTPS & Encryption",
+          "targetLevel": "beginner",
+          "goals": [
+            "Explain what HTTPS adds to HTTP",
+            "Describe public, private and shared keys at a high level",
+            "Know what HTTPS does and does not hide"
+          ],
+          "keyPoints": [
+            {
+              "id": 1,
+              "tier": "core",
+              "text": "HTTPS is HTTP with added security, provided by TLS (the successor to SSL).",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 2,
+              "tier": "core",
+              "text": "HTTPS encrypts requests and responses so that others along the way cannot read their contents.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 3,
+              "tier": "core",
+              "text": "With plain HTTP, intermediaries such as a public Wi-Fi owner or an internet provider can read the data sent.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 4,
+              "tier": "core",
+              "text": "In public-key cryptography the public key can be shared, while the private key stays on the server.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 5,
+              "tier": "core",
+              "text": "Public-key cryptography is used to set up a shared symmetric key, which then encrypts and decrypts the traffic in both directions.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 6,
+              "tier": "core",
+              "text": "HTTPS lets you check that you are really talking to the site named in the address.",
+              "coveredBy": [
+                "video",
+                "task"
+              ]
+            },
+            {
+              "id": 7,
+              "tier": "core",
+              "text": "HTTPS does not hide which website you are visiting from someone watching your network.",
+              "coveredBy": [
+                "video"
+              ]
+            },
+            {
+              "id": 8,
+              "tier": "core",
+              "text": "A site's certificate shows which site it was issued to, who issued it and when it expires.",
+              "coveredBy": [
+                "task"
+              ]
+            }
+          ],
+          "variants": [
+            {
+              "id": "video",
+              "type": "video",
+              "formats": [
+                "visual",
+                "auditory"
+              ],
+              "language": "English",
+              "source": {
+                "videoId": "2JYT5f2isg4",
+                "title": "Full HTTP Networking Course – Fetch and REST APIs in JavaScript",
+                "channel": "freeCodeCamp.org",
+                "language": "English",
+                "durationSec": 18528,
+                "uploadedYear": 2023
+              },
+              "durationMin": 12,
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-2-2-web-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What is HTTPS?",
+                    "options": [
+                      "A faster replacement for DNS",
+                      "A format for storing data",
+                      "A method for deleting records",
+                      "HTTP with added security"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "HTTPS adds security to HTTP.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 13003,
+                      "label": "3:36:43"
+                    }
+                  },
+                  {
+                    "id": "backend-2-2-web-q2",
+                    "keyPoint": 2,
+                    "tier": "core",
+                    "question": "What does HTTPS encryption protect?",
+                    "options": [
+                      "The name of the website you visit",
+                      "The contents of requests and responses",
+                      "Your device from every virus",
+                      "Your files stored on the server"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "It keeps the messages unreadable to others on the way.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 13015,
+                      "label": "3:36:55"
+                    }
+                  },
+                  {
+                    "id": "backend-2-2-web-q3",
+                    "keyPoint": 3,
+                    "tier": "core",
+                    "question": "You send a card number over plain HTTP on cafe Wi-Fi. What is the risk?",
+                    "options": [
+                      "The Wi-Fi owner could read it",
+                      "The card number gets shortened",
+                      "The server cannot receive numbers",
+                      "The browser changes it to JSON"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "Plain HTTP can be read by intermediaries.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 13043,
+                      "label": "3:37:23"
+                    }
+                  },
+                  {
+                    "id": "backend-2-2-web-q4",
+                    "keyPoint": 4,
+                    "tier": "core",
+                    "question": "Which key stays on the server?",
+                    "options": [
+                      "The public key",
+                      "The API path",
+                      "The private key",
+                      "The query key"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "Only the server holds the private key.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 13280,
+                      "label": "3:41:20"
+                    }
+                  },
+                  {
+                    "id": "backend-2-2-web-q5",
+                    "keyPoint": 5,
+                    "tier": "core",
+                    "question": "After the secure connection is set up, what encrypts the messages?",
+                    "options": [
+                      "The domain name",
+                      "A shared symmetric key",
+                      "Only the public key",
+                      "The status code"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "Both sides use the same symmetric key.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 13335,
+                      "label": "3:42:15"
+                    }
+                  },
+                  {
+                    "id": "backend-2-2-web-q6",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "What does HTTPS help you be sure of?",
+                    "options": [
+                      "That the site sells good products",
+                      "That nobody knows you visited",
+                      "That the server never has bugs",
+                      "That you are talking to the real site"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "It verifies the identity of the server.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 13641,
+                      "label": "3:47:21"
+                    }
+                  },
+                  {
+                    "id": "backend-2-2-web-q7",
+                    "keyPoint": 7,
+                    "tier": "core",
+                    "question": "Can a public Wi-Fi owner tell which website you use over HTTPS?",
+                    "options": [
+                      "Yes, the site can still be seen",
+                      "No, everything is hidden",
+                      "Only if the site uses port 80",
+                      "Only if you send a password"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "HTTPS hides content, not which site you visit.",
+                    "evidence": {
+                      "videoId": "2JYT5f2isg4",
+                      "startSec": 13616,
+                      "label": "3:46:56"
+                    }
+                  }
+                ]
+              },
+              "segments": [
+                {
+                  "label": "HTTPS",
+                  "startSec": 12993,
+                  "endSec": 13704
+                }
+              ],
+              "whySelected": "A short, high-level explanation of encryption and what HTTPS does and does not protect.",
+              "formatTests": {
+                "screenOn": "pending",
+                "screenOff": "pending"
+              },
+              "caveats": "The key exchange is simplified. Modern TLS does not send a secret encrypted with the server's public key; both sides agree on the shared key another way, and the server's certificate proves who it is. Keys are made per connection, not per request. TLS has replaced SSL.",
+              "sessionHint": "About 12 minutes.",
+              "skippedRanges": []
+            },
+            {
+              "id": "task",
+              "type": "task",
+              "formats": [
+                "kinesthetic"
+              ],
+              "durationMin": 10,
+              "title": "Inspect a site's HTTPS certificate",
+              "steps": [
+                "In Chrome, open https://example.com.",
+                "Click the icon at the left of the address bar, choose 'Connection is secure', then open the certificate. Note who it was issued to, who issued it and when it expires.",
+                "Open DevTools (F12, or Cmd+Option+I on a Mac), click Network, reload, and check that the Request URL starts with https.",
+                "In the certificate window or connection details, find where TLS or a signature algorithm is mentioned.",
+                "Open a second site you use and compare its certificate's issuer."
+              ],
+              "caveats": "Written for Chrome; menu wording differs between versions. Completion is self-reported.",
+              "quizPool": {
+                "scope": "variant",
+                "fallbackQuestions": [
+                  {
+                    "id": "backend-2-2-task-q1",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "What did the Protocol or URL in DevTools show for https://example.com?",
+                    "options": [
+                      "A request made over https",
+                      "A request made over mailto",
+                      "A request made over ftp",
+                      "No request at all"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "The page was loaded using HTTPS.",
+                    "evidence": {
+                      "taskStep": 3,
+                      "label": "Task step 3"
+                    }
+                  },
+                  {
+                    "id": "backend-2-2-task-q2",
+                    "keyPoint": 6,
+                    "tier": "core",
+                    "question": "What does the certificate shown by the browser help confirm?",
+                    "options": [
+                      "The speed of the website",
+                      "The age of your computer",
+                      "The identity of the website",
+                      "The number of visitors"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "A certificate ties the connection to the site name.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  },
+                  {
+                    "id": "backend-2-2-task-q3",
+                    "keyPoint": 1,
+                    "tier": "core",
+                    "question": "Which technology named in the certificate or connection details secures HTTPS?",
+                    "options": [
+                      "DNS",
+                      "TLS",
+                      "JSON",
+                      "REST"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "TLS provides the security in HTTPS.",
+                    "evidence": {
+                      "taskStep": 4,
+                      "label": "Task step 4"
+                    }
+                  },
+                  {
+                    "id": "backend-2-2-task-q4",
+                    "keyPoint": 8,
+                    "tier": "core",
+                    "question": "Which detail can you read in a site's certificate?",
+                    "options": [
+                      "The date it expires",
+                      "The visitor's password",
+                      "The number of visitors",
+                      "The server's source code"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "A certificate lists who it was issued to, who issued it and its validity dates.",
+                    "evidence": {
+                      "taskStep": 2,
+                      "label": "Task step 2"
+                    }
+                  }
+                ]
+              },
+              "guideClips": [
+                {
+                  "forSteps": "2",
+                  "videoId": "2JYT5f2isg4",
+                  "startSec": 13616,
+                  "endSec": 13676
+                }
+              ]
+            }
+          ],
+          "furtherWatching": [],
+          "formatFallbacks": {},
+          "formatComingSoon": [],
+          "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
+          "reviewed": false,
+          "openItems": [
+            "Reviewer to check key points and questions against the video.",
+            "Run the task once and confirm each step.",
+            "Screen-on and screen-off tests not done."
+          ]
+        }
+      ]
     }
   ]
 }
