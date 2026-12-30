@@ -75,8 +75,8 @@ for (const p of PROFILES) {
 const fingerprints = new Set(rows.map((r) => JSON.stringify([r.ids, r.formats, r.days])));
 check(fingerprints.size >= 4, `at least 4 of 5 profiles give a different path (got ${fingerprints.size})`);
 
-const coming = await post({ course_track: 'backend', level: 'beginner', primary_goal: 'career', commitment: 'casual', learning_style: 'visual' });
-check(coming.status === 422 && coming.body.code === 'TRACK_COMING_SOON', `backend track answers "coming soon" (got ${coming.status})`);
+const coming = await post({ course_track: 'ai', level: 'beginner', primary_goal: 'career', commitment: 'casual', learning_style: 'visual' });
+check(coming.status === 422 && coming.body.code === 'TRACK_COMING_SOON', `ai track answers "coming soon" (got ${coming.status})`);
 
 const bad = await post({ course_track: 'frontend', level: 'wizard', primary_goal: 'career', commitment: 'casual', learning_style: 'visual' });
 check(bad.status === 400 && !/userId/i.test(bad.body.message || ''), `an unknown answer is rejected for the right reason (got ${bad.status}: ${bad.body.message || ''})`);

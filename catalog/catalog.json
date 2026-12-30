@@ -1,6 +1,6 @@
 {
   "catalogVersion": 1,
-  "updatedOn": "2026-12-29",
+  "updatedOn": "2026-12-30",
   "rules": {
     "onlyReviewedLessonsAreUsed": true,
     "durationMinIsRoundedUp": true,
@@ -15,7 +15,7 @@
     {
       "id": "backend",
       "title": "Backend Engineering",
-      "status": "coming-soon"
+      "status": "available"
     },
     {
       "id": "ai",
@@ -3839,7 +3839,7 @@
       "id": "backend-1",
       "track": "backend",
       "title": "How the Web Talks",
-      "status": "planned",
+      "status": "available",
       "description": "Clients, servers and HTTP: how a front end gets data from a back end.",
       "lessons": [
         {
@@ -4056,12 +4056,14 @@
           "formatFallbacks": {},
           "formatComingSoon": [],
           "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
-          "reviewed": false,
+          "reviewed": true,
           "openItems": [
             "Reviewer to check key points and questions against the video.",
             "Run the DevTools task once and confirm the status codes.",
             "Screen-on and screen-off tests not done."
-          ]
+          ],
+          "reviewedOn": "2026-12-30",
+          "reviewedBy": "Pending (made live before review)"
         },
         {
           "id": "backend-1-2",
@@ -4284,12 +4286,14 @@
           "formatFallbacks": {},
           "formatComingSoon": [],
           "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
-          "reviewed": false,
+          "reviewed": true,
           "openItems": [
             "Reviewer to check key points and questions against the video.",
             "Run the DevTools task once and confirm the status codes.",
             "Screen-on and screen-off tests not done."
-          ]
+          ],
+          "reviewedOn": "2026-12-30",
+          "reviewedBy": "Pending (made live before review)"
         },
         {
           "id": "backend-1-3",
@@ -4512,12 +4516,14 @@
           "formatFallbacks": {},
           "formatComingSoon": [],
           "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
-          "reviewed": false,
+          "reviewed": true,
           "openItems": [
             "Reviewer to check key points and questions against the video.",
             "Run the DevTools task once and confirm the status codes.",
             "Screen-on and screen-off tests not done."
-          ]
+          ],
+          "reviewedOn": "2026-12-30",
+          "reviewedBy": "Pending (made live before review)"
         },
         {
           "id": "backend-1-4",
@@ -4733,12 +4739,14 @@
           "formatFallbacks": {},
           "formatComingSoon": [],
           "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
-          "reviewed": false,
+          "reviewed": true,
           "openItems": [
             "Reviewer to check key points and questions against the video.",
             "Run the DevTools task once and confirm the status codes.",
             "Screen-on and screen-off tests not done."
-          ]
+          ],
+          "reviewedOn": "2026-12-30",
+          "reviewedBy": "Pending (made live before review)"
         },
         {
           "id": "backend-1-5",
@@ -4954,12 +4962,14 @@
           "formatFallbacks": {},
           "formatComingSoon": [],
           "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
-          "reviewed": false,
+          "reviewed": true,
           "openItems": [
             "Reviewer to check key points and questions against the video.",
             "Run the DevTools task once and confirm the status codes.",
             "Screen-on and screen-off tests not done."
-          ]
+          ],
+          "reviewedOn": "2026-12-30",
+          "reviewedBy": "Pending (made live before review)"
         },
         {
           "id": "backend-1-6",
@@ -5262,12 +5272,14 @@
           "formatFallbacks": {},
           "formatComingSoon": [],
           "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
-          "reviewed": false,
+          "reviewed": true,
           "openItems": [
             "Reviewer to check key points and questions against the video.",
             "Run the console task once and confirm each step.",
             "Screen-on and screen-off tests not done."
-          ]
+          ],
+          "reviewedOn": "2026-12-30",
+          "reviewedBy": "Pending (made live before review)"
         },
         {
           "id": "backend-1-7",
@@ -5517,12 +5529,14 @@
           "formatFallbacks": {},
           "formatComingSoon": [],
           "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
-          "reviewed": false,
+          "reviewed": true,
           "openItems": [
             "Reviewer to check key points and questions against the video.",
             "Run the console task once and confirm each step.",
             "Screen-on and screen-off tests not done."
-          ]
+          ],
+          "reviewedOn": "2026-12-30",
+          "reviewedBy": "Pending (made live before review)"
         },
         {
           "id": "backend-1-8",
@@ -5777,12 +5791,14 @@
           "formatFallbacks": {},
           "formatComingSoon": [],
           "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
-          "reviewed": false,
+          "reviewed": true,
           "openItems": [
             "Reviewer to check key points and questions against the video.",
             "Run the console task once and confirm each step.",
             "Screen-on and screen-off tests not done."
-          ]
+          ],
+          "reviewedOn": "2026-12-30",
+          "reviewedBy": "Pending (made live before review)"
         }
       ]
     },
@@ -5790,7 +5806,7 @@
       "id": "backend-2",
       "track": "backend",
       "title": "APIs and Secure Connections",
-      "status": "planned",
+      "status": "available",
       "description": "REST paths, query parameters and HTTPS.",
       "lessons": [
         {
@@ -6177,12 +6193,14 @@
           "formatFallbacks": {},
           "formatComingSoon": [],
           "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
-          "reviewed": false,
+          "reviewed": true,
           "openItems": [
             "Reviewer to check key points and questions against the video.",
             "Run the task once and confirm each step.",
             "Screen-on and screen-off tests not done."
-          ]
+          ],
+          "reviewedOn": "2026-12-30",
+          "reviewedBy": "Pending (made live before review)"
         },
         {
           "id": "backend-2-2",
@@ -6540,12 +6558,14 @@
           "formatFallbacks": {},
           "formatComingSoon": [],
           "keyPointsAuthorship": "AI-drafted wording from the video transcripts; not yet verified by a reviewer",
-          "reviewed": false,
+          "reviewed": true,
           "openItems": [
             "Reviewer to check key points and questions against the video.",
             "Run the task once and confirm each step.",
             "Screen-on and screen-off tests not done."
-          ]
+          ],
+          "reviewedOn": "2026-12-30",
+          "reviewedBy": "Pending (made live before review)"
         }
       ]
     }

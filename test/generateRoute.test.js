@@ -34,13 +34,13 @@ test('unknown option id -> 400 and nothing saved', async () => {
   assert.strictEqual(saved.length, 0);
 });
 
-test('backend track -> 422 TRACK_COMING_SOON and nothing saved', async () => {
+test('ai track -> 422 TRACK_COMING_SOON and nothing saved', async () => {
   saved.length = 0;
-  const r = await post({ userId: USER, answers: { ...good, course_track: 'backend' } });
+  const r = await post({ userId: USER, answers: { ...good, course_track: 'ai' } });
   const body = await r.json();
   assert.strictEqual(r.status, 422);
   assert.strictEqual(body.code, 'TRACK_COMING_SOON');
-  assert.match(body.message, /Backend Engineering is coming soon/);
+  assert.match(body.message, /AI & LLM Systems is coming soon/);
   assert.strictEqual(saved.length, 0);
 });
 
